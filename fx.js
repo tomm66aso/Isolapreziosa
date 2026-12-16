@@ -133,4 +133,67 @@ if(calc){
     upd();
   });
 }
+
+/* ---------- scatoline: si aprono scorrendo ---------- */
+const boxes=[...document.querySelectorAll('.box')];
+if(boxes.length){
+  if(reduce) boxes.forEach(b=>b.classList.add('open'));
+  else{
+    let q=[],t=0;
+    const flush=()=>{const b=q.shift();if(b)b.classList.add('open');t=q.length?setTimeout(flush,140):0};
+    const bo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){bo.unobserve(e.target);q.push(e.target);if(!t)t=setTimeout(flush,120)}}),{threshold:.55});
+    boxes.forEach(b=>bo.observe(b));
+  }
+  const chips=document.getElementById('chips'), intro=document.getElementById('cintro'), cnt=document.getElementById('count');
+  const setCount=()=>{if(cnt){const n=boxes.filter(b=>!b.hidden).length;cnt.textContent=n+(n===1?' gioiello':' gioielli')}};
+  if(chips){
+    const cols=JSON.parse(chips.dataset.cols||'{}');
+    const apply=c=>{
+      chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));
+      boxes.forEach(b=>{const show=!c||b.dataset.c===c;b.hidden=!show;if(show&&!reduce){b.classList.remove('open');requestAnimationFrame(()=>setTimeout(()=>b.classList.add('open'),60+Math.random()*260))}});
+      intro.querySelector('h2').textContent=c?cols[c][0]:'Tutte le scatoline';
+      intro.querySelector('p').textContent=c?cols[c][1]:'Scorri e lasciale aprire. Tocca una scatolina per vedere il gioiello da vicino.';
+      setCount(); try{history.replaceState(null,'',c?'#'+c:location.pathname)}catch(_){}
+    };
+    chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)apply(b.dataset.c)});
+    const h=location.hash.slice(1); if(h&&cols[h]) apply(h); else setCount();
+  }
+  const pd=document.getElementById('pd');
+  if(pd){
+    const $=id=>document.getElementById(id);
+    boxes.forEach(b=>b.querySelector('.bx').addEventListener('click',()=>{
+      b.classList.add('open');
+      $('pd-t').textContent=b.querySelector('h3').textContent;
+      $('pd-c').textContent=b.querySelector('.c').textContent;
+      $('pd-d').textContent=b.dataset.d||'';
+      $('pd-p').textContent=b.dataset.p?(+b.dataset.p).toLocaleString('it-IT',{style:'currency',currency:'EUR'}):'Prezzo e disponibilità in bottega';
+      $('pd-v').innerHTML=b.querySelector('.cushion').innerHTML;
+      const wa=$('pd-wa'); const num=(window.WA_NUMBERS||[])[0];
+      if(num){wa.hidden=false;wa.href='https://wa.me/'+num.n+'?text='+encodeURIComponent('Buongiorno, vorrei informazioni su: '+b.querySelector('h3').textContent)}
+      setTimeout(()=>{try{pd.showModal()}catch(_){pd.setAttribute('open','')}},b.classList.contains('open')?0:500);
+    }));
+    $('pd-x').addEventListener('click',()=>pd.close());
+    pd.addEventListener('click',e=>{if(e.target===pd)pd.close()});
+  }
+}
+
+/* ---------- WhatsApp ---------- */
+const WAN=(window.WA_NUMBERS||[]).filter(x=>x&&/^\d{8,15}$/.test(x.n));
+if(WAN.length){
+  const w=document.createElement('div'); w.className='wa';
+  const ico='<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.3c.2.2 2.2 3.4 5.4 4.7 2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.1-1.5s.3-1.4.2-1.5-.3-.2-.6-.4Z"/></svg>';
+  const msg=encodeURIComponent('Buongiorno, vi scrivo dal sito de L\'isola Preziosa.');
+  if(WAN.length===1){w.innerHTML=`<button type="button" aria-label="Scrivici su WhatsApp">${ico}</button>`;w.querySelector('button').onclick=()=>location.href=`https://wa.me/${WAN[0].n}?text=${msg}`}
+  else{w.innerHTML=`<div class="opts" id="wa-o">${WAN.map(x=>`<a href="https://wa.me/${x.n}?text=${msg}">WhatsApp ${x.s}</a>`).join('')}</div><button type="button" aria-expanded="false" aria-controls="wa-o" aria-label="Scrivici su WhatsApp">${ico}</button>`;
+    const b=w.querySelector('button');b.onclick=()=>{const o=w.classList.toggle('open');b.setAttribute('aria-expanded',o)}}
+  document.body.appendChild(w);
+}
+/* ---------- home: quotazione 18 kt ---------- */
+const h18=document.getElementById('h-au18');
+if(h18){
+  (async()=>{for(const u of['https://latest.currency-api.pages.dev/v1/currencies/xau.min.json','https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/xau.min.json']){
+    try{const r=await fetch(u,{cache:'no-store'});if(r.ok){const d=await r.json();if(d.xau&&d.xau.eur){const v=d.xau.eur/31.1034768*.75;h18.textContent=v.toLocaleString('it-IT',{style:'currency',currency:'EUR'});
+      document.getElementById('h-meta').textContent='Quotazione di mercato del metallo aggiornata al '+new Date(d.date+'T12:00:00').toLocaleDateString('it-IT',{day:'numeric',month:'long'})+'. Valore indicativo, non è un\'offerta.';return}}}catch(_){}}
+    h18.closest('h2').innerHTML='Vendi il tuo oro<br>con <em>trasparenza</em>';document.getElementById('h-meta').textContent='Valutiamo oro e argento in entrambe le sedi.';})();
+}
 }
