@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collezioni · L'isola Preziosa</title>
+<meta name="claude:search" content="Pagina delle collezioni della gioielleria L'isola Preziosa: oro, corallo, perle, pietre colorate, argento e regali, ognuna con un'illustrazione disegnata, una descrizione e le tipologie di gioielli. Stile elegante con avorio, oro e rosso corallo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>.jump{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 30px;margin-top:34px}
+.jump a{font-family:"Cormorant Garamond",serif;font-size:21px;text-decoration:none;color:var(--soft);padding:8px 0;border-bottom:1px solid transparent}
+.jump a:hover,.jump a:focus-visible{color:var(--ink);border-color:var(--gold)}
+.col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,7vw,110px);align-items:center}
+.col .art{aspect-ratio:1;background:var(--bg2);display:grid;place-items:center;border:1px solid var(--line);position:relative}
+.col .art::after{content:"";position:absolute;inset:14px;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)}
+.col .art svg{width:62%;height:auto}
+.sec.alt .col .art{background:var(--bg)}
+.col.rev .art{order:2}
+.col ul{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--line)}
+.col li{padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;color:var(--soft)}
+.col li::after{content:"·";color:var(--gold)}
+.n{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--gold);font-size:20px}
+@media(max-width:860px){.col{grid-template-columns:minmax(0,1fr)}.col.rev .art{order:0}.col .art{max-width:420px}}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="pg" cx=".36" cy=".32" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#F7F2E9"/><stop offset=".75" stop-color="#E2D6C0"/><stop offset="1" stop-color="#B9A37A"/></radialGradient>
+<linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9D29A"/><stop offset=".35" stop-color="#B8914F"/><stop offset=".6" stop-color="#F1DDA8"/><stop offset="1" stop-color="#8A6A35"/></linearGradient>
+</defs></svg>
+<header class="top"><div class="wrap">
+<nav aria-label="Menu"><a href="bottega.html">La bottega</a><a href="collezioni.html" aria-current="page">Collezioni</a></nav>
+<a class="brand" href="index.html" aria-label="L'isola Preziosa, home"><svg class="ico emb emb"  aria-hidden="true"><use href="logo.svg#emb"/></svg><svg class="ico wm " aria-hidden="true"><use href="logo.svg#wm"/></svg></a>
+<nav class="r" aria-label="Menu"><a href="visita.html">Visita</a><a href="visita.html#contatti">Contatti</a></nav>
+<button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Apri il menu"><span></span><span></span><span></span></button>
+</div><div class="sheet wrap" id="sheet"><a href="index.html">Home</a><a href="bottega.html">La bottega</a><a href="collezioni.html" aria-current="page">Collezioni</a><a href="visita.html">Visita</a></div></header>
+<main><section class="ptitle"><div class="wrap"><svg class="ico emb emb"  aria-hidden="true"><use href="logo.svg#emb"/></svg><p class="rule" style="justify-content:center">Collezioni</p><h1>Gioielli da portare,<br>gioielli da <em>custodire</em></h1>
+<nav class="jump" aria-label="Collezioni"><a href="#oro">Oro</a><a href="#corallo">Corallo</a><a href="#perle">Perle</a><a href="#pietre">Pietre colorate</a><a href="#argento">Argento e regali</a></nav></div></section><section class="sec" id="oro"><div class="wrap col">
+<div class="art rv"><svg class="ico" viewBox="0 0 240 240" aria-hidden="true"><ellipse cx="120" cy="150" rx="72" ry="66" fill="none" stroke="url(#gd)" stroke-width="13"/><ellipse cx="120" cy="150" rx="72" ry="66" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1.5" transform="translate(-3 -3)"/><path d="M100 86 L120 70 L140 86" fill="none" stroke="url(#gd)" stroke-width="6" stroke-linejoin="round"/><circle cx="120.0" cy="60.0" r="26.0" fill="url(#pg)"/><circle cx="111.2" cy="50.6" r="4.2" fill="#fff" opacity=".9"/></svg></div>
+<div class="rv"><p class="rule">Collezione</p><h2>Oro</h2><p class="muted" style="margin-top:22px;max-width:30em">Catenine sottili, pendenti, anelli e bracciali in oro. Linee pulite per tutti i giorni e pezzi più importanti per le occasioni da ricordare.</p>
+<ul><li>Collane e catenine</li><li>Anelli</li><li>Bracciali</li><li>Pendenti</li></ul>
+<div class="btns"><a class="btn" href="visita.html">Vieni a vederla in bottega</a></div></div>
+</div></section><section class="sec alt" id="corallo"><div class="wrap col rev">
+<div class="art rv"><svg class="ico emb" style="color:var(--coral)" aria-hidden="true"><use href="logo.svg#emb"/></svg></div>
+<div class="rv"><p class="rule">Collezione</p><h2>Corallo</h2><p class="muted" style="margin-top:22px;max-width:30em">Il corallo è il nostro simbolo. Rametti, sfere e pendenti dal rosso caldo e profondo, un gioiello che porta con sé il mare.</p>
+<ul><li>Rametti e pendenti</li><li>Collane</li><li>Orecchini</li></ul>
+<div class="btns"><a class="btn" href="visita.html">Vieni a vederla in bottega</a></div></div>
+</div></section><section class="sec" id="perle"><div class="wrap col">
+<div class="art rv"><svg class="ico" viewBox="0 0 240 240" aria-hidden="true"><circle cx="92.0" cy="150.0" r="40.0" fill="url(#pg)"/><circle cx="78.4" cy="135.6" r="6.4" fill="#fff" opacity=".9"/><circle cx="150.0" cy="128.0" r="30.0" fill="url(#pg)"/><circle cx="139.8" cy="117.2" r="4.8" fill="#fff" opacity=".9"/><circle cx="148.0" cy="186.0" r="26.0" fill="url(#pg)"/><circle cx="139.2" cy="176.6" r="4.2" fill="#fff" opacity=".9"/><circle cx="104.0" cy="206.0" r="20.0" fill="url(#pg)"/><circle cx="97.2" cy="198.8" r="3.2" fill="#fff" opacity=".9"/><circle cx="190.0" cy="170.0" r="18.0" fill="url(#pg)"/><circle cx="183.9" cy="163.5" r="2.9" fill="#fff" opacity=".9"/><circle cx="62.0" cy="100.0" r="15.0" fill="url(#pg)"/><circle cx="56.9" cy="94.6" r="2.4" fill="#fff" opacity=".9"/><circle cx="128.0" cy="90.0" r="12.0" fill="url(#pg)"/><circle cx="123.9" cy="85.7" r="1.9" fill="#fff" opacity=".9"/></svg></div>
+<div class="rv"><p class="rule">Collezione</p><h2>Perle</h2><p class="muted" style="margin-top:22px;max-width:30em">La luce morbida della perla non passa mai di moda. Fili, punti luce e orecchini per una sposa, una ricorrenza o un regalo da tramandare.</p>
+<ul><li>Fili di perle</li><li>Orecchini</li><li>Punti luce</li></ul>
+<div class="btns"><a class="btn" href="visita.html">Vieni a vederla in bottega</a></div></div>
+</div></section><section class="sec alt" id="pietre"><div class="wrap col rev">
+<div class="art rv"><svg class="ico" viewBox="0 0 240 240" aria-hidden="true"><defs><linearGradient id="st" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C7B3E6"/><stop offset=".5" stop-color="#6E3F9A"/><stop offset="1" stop-color="#2C1544"/></linearGradient></defs><path d="M120 40 C150 70 176 110 176 150 C176 186 150 208 120 208 C90 208 64 186 64 150 C64 110 90 70 120 40Z" fill="url(#st)"/><path d="M120 40 L120 208 M64 150 L176 150 M88 92 L152 92" stroke="#fff" stroke-opacity=".22" stroke-width="1.5"/><path d="M104 30 L120 18 L136 30 L120 44Z" fill="url(#gd)"/></svg></div>
+<div class="rv"><p class="rule">Collezione</p><h2>Pietre colorate</h2><p class="muted" style="margin-top:22px;max-width:30em">Orecchini e pendenti con pietre dai toni miele, viola e verde: colore e luce vicino al viso.</p>
+<ul><li>Orecchini</li><li>Pendenti</li><li>Anelli</li></ul>
+<div class="btns"><a class="btn" href="visita.html">Vieni a vederla in bottega</a></div></div>
+</div></section><section class="sec" id="argento"><div class="wrap col">
+<div class="art rv"><svg class="ico" viewBox="0 0 240 240" aria-hidden="true"><defs><linearGradient id="sv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F4F2"/><stop offset=".4" stop-color="#A9ABAD"/><stop offset=".65" stop-color="#E7E8E6"/><stop offset="1" stop-color="#7C7F82"/></linearGradient></defs><rect x="58" y="96" width="124" height="112" fill="none" stroke="url(#sv)" stroke-width="10"/><path d="M58 96 L120 132 L182 96" fill="none" stroke="url(#sv)" stroke-width="6"/><path d="M120 96 C96 60 74 72 92 92 M120 96 C144 60 166 72 148 92" fill="none" stroke="url(#gd)" stroke-width="6" stroke-linecap="round"/></svg></div>
+<div class="rv"><p class="rule">Collezione</p><h2>Argento e regali</h2><p class="muted" style="margin-top:22px;max-width:30em">Bracciali, cornici e piccoli oggetti preziosi: l'idea giusta quando si cerca un regalo elegante.</p>
+<ul><li>Bracciali</li><li>Cornici e oggetti</li><li>Idee regalo</li></ul>
+<div class="btns"><a class="btn" href="visita.html">Vieni a vederla in bottega</a></div></div>
+</div></section></main>
+<footer class="foot"><div class="wrap"><div class="grid">
+<div><svg class="ico emb emb"  aria-hidden="true"><use href="logo.svg#emb"/></svg><svg class="ico wm " role="img" aria-label="L'isola Preziosa"><use href="logo.svg#wm"/></svg><p class="muted" style="margin-top:18px;max-width:22em">Gioielleria. Oro, corallo, perle, pietre colorate e argento.</p></div>
+<div><h4>Pagine</h4><a href="index.html">Home</a><a href="bottega.html">La bottega</a><a href="collezioni.html">Collezioni</a><a href="visita.html">Visita</a></div>
+<div><h4>Visita</h4><p class="blank" style="margin:0">Indirizzo da inserire</p><p class="blank" style="margin:6px 0">Orari da inserire</p><p class="blank" style="margin:0">Telefono da inserire</p></div>
+</div><div class="sm"><span>© <span id="yr"></span> L'isola Preziosa</span><span>Gioielleria</span></div></div></footer>
+<script>{const m=document.getElementById('menu'),s=document.getElementById('sheet');m.addEventListener('click',()=>{const o=s.classList.toggle('open');m.setAttribute('aria-expanded',o)});document.getElementById('yr').textContent=new Date().getFullYear();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'))}</script>
+</body>
+</html>

@@ -1,5 +1,12 @@
 # L'isola Preziosa
 
-Sito della gioielleria L'isola Preziosa. Un'unica pagina statica: `index.html` (logo, foto e stili inclusi nel file).
+Sito della gioielleria L'isola Preziosa, quattro pagine statiche:
 
-Da completare: indirizzo, orari e telefono nella sezione "Vieni a trovarci".
+- index.html: home
+- bottega.html: la bottega e il simbolo
+- collezioni.html: oro, corallo, perle, pietre colorate, argento e regali
+- visita.html: indirizzo, orari, contatti
+
+style.css contiene lo stile comune, logo.svg il logo originale (corallo e scritta).
+
+Da completare: indirizzo, orari e telefono (cerca "da inserire").
