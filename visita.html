@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Visita · L'isola Preziosa</title>
-<meta name="claude:search" content="Pagina per visitare la gioielleria L'isola Preziosa: indirizzo, orari e contatti da completare, e come riconoscere la bottega dalla tenda avorio con il corallo e la porta verde. Stile elegante avorio, nero e oro.">
+<meta name="claude:search" content="Pagina delle sedi della gioielleria L'isola Preziosa a Chiavari e Sestri Levante, con indirizzi, orari, telefoni e indicazioni, più il servizio compro oro e l'insegna con il corallo. Stile elegante avorio, nero e oro.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
@@ -14,7 +14,15 @@
 .sign{border:1.5px solid var(--ink);border-radius:26px;padding:9px}
 .sign>div{border:1px solid var(--gold);border-radius:18px;padding:clamp(30px,5vw,52px) clamp(16px,3vw,28px);display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,24px)}
 .sign .emb{width:clamp(52px,8vw,92px);flex:none}.sign .emb.flip{transform:scaleX(-1)}.sign .wm{width:clamp(150px,26vw,320px)}
-.door{display:flex;gap:10px;margin-top:22px}.door span{width:26px;height:26px;border-radius:50%;border:1px solid var(--line)}
+.shops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
+.shop{border:1px solid var(--line);padding:clamp(28px,4vw,52px);position:relative}
+.shop::after{content:"";position:absolute;inset:10px;border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);pointer-events:none}
+.addr{font-family:"Cormorant Garamond",serif;font-size:24px;line-height:1.35;margin:20px 0 26px}
+.hrs{width:100%;border-collapse:collapse;font-size:16px}.hrs caption{text-align:left;font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--gold);font-size:20px;padding-bottom:6px}
+.hrs th,.hrs td{padding:12px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:300}.hrs th{color:var(--soft);width:44%}
+.tel{margin:24px 0 0}.tel a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold)}
+.shop .btns{position:relative;z-index:1}.note{text-align:center;font-size:14px;margin-top:34px}
+@media(max-width:860px){.shops{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.info,.how{grid-template-columns:minmax(0,1fr)}}</style>
 </head>
 <body>
@@ -28,21 +36,30 @@
 <nav class="r" aria-label="Menu"><a href="visita.html" aria-current="page">Visita</a><a href="visita.html#contatti">Contatti</a></nav>
 <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Apri il menu"><span></span><span></span><span></span></button>
 </div><div class="sheet wrap" id="sheet"><a href="index.html">Home</a><a href="bottega.html">La bottega</a><a href="collezioni.html">Collezioni</a><a href="visita.html" aria-current="page">Visita</a></div></header>
-<main><section class="ptitle"><div class="wrap"><svg class="ico emb emb"  aria-hidden="true"><use href="logo.svg#emb"/></svg><p class="rule" style="justify-content:center">Visita</p><h1>Vieni a <em>trovarci</em></h1><p class="lead muted">Ti aspettiamo in bottega per un consiglio, un regalo o solo per guardare.</p></div></section>
-<section class="sec" id="contatti"><div class="wrap"><div class="info">
-<div class="rv"><h3>Indirizzo</h3><p class="blank">Da inserire</p></div>
-<div class="rv"><h3>Orari</h3><p class="blank">Da inserire</p></div>
-<div class="rv"><h3>Telefono ed email</h3><p class="blank">Da inserire</p></div>
-</div></div></section>
+<main><section class="ptitle"><div class="wrap"><svg class="ico emb emb"  aria-hidden="true"><use href="logo.svg#emb"/></svg><p class="rule" style="justify-content:center">Visita</p><h1>Due botteghe,<br>lo stesso <em>gusto</em></h1><p class="lead muted">Ti aspettiamo a Chiavari e a Sestri Levante, dal martedì al sabato.</p></div></section>
+<section class="sec" id="contatti"><div class="wrap"><div class="shops"><article class="shop rv"><p class="rule">Sede di</p><h2>Chiavari</h2>
+<p class="addr">Via Martiri della Liberazione, 18<br>16043 Chiavari (GE)</p>
+<table class="hrs"><caption>Orari</caption><tr><th>Lunedì</th><td>Chiuso</td></tr><tr><th>Martedì – Sabato</th><td>10:00 – 13:00 · 16:00 – 19:00</td></tr><tr><th>Domenica</th><td>Chiuso</td></tr></table>
+<p class="tel">Telefono <a href="tel:+390185362932">0185 362932</a></p>
+<div class="btns"><a class="btn full" href="https://www.google.com/maps/search/?api=1&amp;query=Gioielleria%20Compro%20Oro%20Isola%20Preziosa%2C%20Via%20Martiri%20della%20Liberazione%2018%2C%20Chiavari">Indicazioni</a><a class="btn" href="tel:+390185362932">Chiama</a></div></article><article class="shop rv"><p class="rule">Sede di</p><h2>Sestri Levante</h2>
+<p class="addr">Via XXV Aprile, 38<br>16039 Sestri Levante (GE)</p>
+<table class="hrs"><caption>Orari</caption><tr><th>Lunedì</th><td>Chiuso</td></tr><tr><th>Martedì – Sabato</th><td>9:30 – 19:00, orario continuato</td></tr><tr><th>Domenica</th><td>Chiuso</td></tr></table>
+<p class="tel">Telefono <a href="tel:+390185458443">0185 458443</a></p>
+<div class="btns"><a class="btn full" href="https://www.google.com/maps/search/?api=1&amp;query=L%27isola%20Preziosa%2C%20Via%20XXV%20Aprile%2038%2C%20Sestri%20Levante">Indicazioni</a><a class="btn" href="tel:+390185458443">Chiama</a></div></article></div>
+<p class="note muted">Orari indicativi: in festività e periodi particolari possono cambiare, meglio chiamare prima.</p></div></section>
+<section class="sec dark" id="compro-oro"><div class="wrap two">
+<div class="rv"><p class="rule">In entrambe le sedi</p><h2>Compro oro</h2></div>
+<div class="rv"><p class="muted">Hai gioielli in oro che non porti più? Passa in bottega: li valutiamo con te, con calma e trasparenza, e ti spieghiamo ogni passaggio.</p><div class="btns"><a class="btn" style="border-color:var(--on);color:var(--on)" href="#contatti">Trova la sede più vicina</a></div></div>
+</div></section>
 <section class="sec alt"><div class="wrap how">
-<div class="rv"><p class="rule">Come riconoscerci</p><h2>La tenda chiara<br>e la porta <em style="color:#2F5A43">verde</em></h2>
-<p class="muted" style="margin-top:24px;max-width:30em">Cerca la tenda color avorio con il nostro nome in corsivo e il corallo ai due lati. Sotto, le vetrine illuminate e la porta verde.</p></div>
+<div class="rv"><p class="rule">Come riconoscerci</p><h2>Cerca il nostro<br><em>corallo</em></h2>
+<p class="muted" style="margin-top:24px;max-width:30em">Il nostro nome in corsivo con il corallo ai lati, come sulla tenda: lo trovi su insegne, sacchetti e confezioni.</p></div>
 <div class="sign rv" aria-hidden="true"><div><svg class="ico emb emb"  aria-hidden="true"><use href="logo.svg#emb"/></svg><svg class="ico wm " aria-hidden="true"><use href="logo.svg#wm"/></svg><svg class="ico emb flip"  aria-hidden="true"><use href="logo.svg#emb"/></svg></div></div>
 </div></section></main>
 <footer class="foot"><div class="wrap"><div class="grid">
-<div><svg class="ico emb emb"  aria-hidden="true"><use href="logo.svg#emb"/></svg><svg class="ico wm " role="img" aria-label="L'isola Preziosa"><use href="logo.svg#wm"/></svg><p class="muted" style="margin-top:18px;max-width:22em">Gioielleria. Oro, corallo, perle, pietre colorate e argento.</p></div>
+<div><svg class="ico emb emb"  aria-hidden="true"><use href="logo.svg#emb"/></svg><svg class="ico wm " role="img" aria-label="L'isola Preziosa"><use href="logo.svg#wm"/></svg><p class="muted" style="margin-top:18px;max-width:22em">Gioielleria e compro oro a Chiavari e Sestri Levante.</p></div>
 <div><h4>Pagine</h4><a href="index.html">Home</a><a href="bottega.html">La bottega</a><a href="collezioni.html">Collezioni</a><a href="visita.html">Visita</a></div>
-<div><h4>Visita</h4><p class="blank" style="margin:0">Indirizzo da inserire</p><p class="blank" style="margin:6px 0">Orari da inserire</p><p class="blank" style="margin:0">Telefono da inserire</p></div>
+<div><h4>Le nostre sedi</h4><p style="margin:0 0 14px;color:color-mix(in srgb,var(--on) 75%,transparent);font-size:15px;line-height:1.6">Chiavari<br>Via Martiri della Liberazione, 18<br><a href="tel:+390185362932" style="display:inline;padding:0">0185 362932</a></p><p style="margin:0;color:color-mix(in srgb,var(--on) 75%,transparent);font-size:15px;line-height:1.6">Sestri Levante<br>Via XXV Aprile, 38<br><a href="tel:+390185458443" style="display:inline;padding:0">0185 458443</a></p></div>
 </div><div class="sm"><span>© <span id="yr"></span> L'isola Preziosa</span><span>Gioielleria</span></div></div></footer>
 <script>{const m=document.getElementById('menu'),s=document.getElementById('sheet');m.addEventListener('click',()=>{const o=s.classList.toggle('open');m.setAttribute('aria-expanded',o)});document.getElementById('yr').textContent=new Date().getFullYear();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(el=>io.observe(el));

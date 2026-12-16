@@ -9,4 +9,4 @@ Sito della gioielleria L'isola Preziosa, quattro pagine statiche:
 
 style.css contiene lo stile comune, logo.svg il logo originale (corallo e scritta).
 
-Da completare: indirizzo, orari e telefono (cerca "da inserire").
+Sedi: Chiavari (Via Martiri della Liberazione 18) e Sestri Levante (Via XXV Aprile 38).
