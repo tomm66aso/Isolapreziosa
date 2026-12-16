@@ -160,3 +160,4 @@ svg.emb{aspect-ratio:1377/1146}svg.wm{aspect-ratio:3743/764}
 .rv.in{opacity:1;transform:none}
 .world.rv:nth-child(2){transition-delay:.12s}.world.rv:nth-child(3){transition-delay:.24s}
 @media (prefers-reduced-motion:reduce){#intro,#curtain,#thread-old{display:none!important}.js .strand .pp,.js .hero *{opacity:1!important;transform:none!important}.rule,.shine{animation:none!important;background:none!important;-webkit-text-fill-color:currentColor!important}.rule{color:var(--gold)}}
+.center{text-align:center;max-width:40em;margin:0 auto}

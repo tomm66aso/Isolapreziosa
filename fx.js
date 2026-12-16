@@ -80,4 +80,57 @@ if(map){
     p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}});
   });
 }
+
+/* ---------- cassetti di velluto: la luce segue il dito ---------- */
+document.querySelectorAll('.tray').forEach(t=>{
+  const sh=t.querySelector('.sheen'), gems=[...t.querySelectorAll('.pad svg')];
+  const move=(x,y)=>{const r=t.getBoundingClientRect();const px=(x-r.left)/r.width,py=(y-r.top)/r.height;
+    sh.style.setProperty('--mx',px*100+'%');sh.style.setProperty('--my',py*100+'%');
+    if(reduce)return;
+    gems.forEach(g=>{const b=g.getBoundingClientRect();const dx=(x-(b.left+b.width/2))/r.width,dy=(y-(b.top+b.height/2))/r.height;
+      g.style.setProperty('--ry',Math.max(-22,Math.min(22,dx*40))+'deg');g.style.setProperty('--rx',Math.max(-14,Math.min(14,-dy*30))+'deg')})};
+  t.addEventListener('pointermove',e=>move(e.clientX,e.clientY));
+  t.addEventListener('pointerleave',()=>gems.forEach(g=>{g.style.removeProperty('--ry');g.style.removeProperty('--rx')}));
+  /* su telefono: la luce scorre da sola */
+  if(!reduce&&matchMedia('(hover:none)').matches){let a=Math.random()*6;const loop=()=>{a+=.012;sh.style.setProperty('--mx',(50+42*Math.sin(a))+'%');sh.style.setProperty('--my',(30+18*Math.cos(a*1.3))+'%');requestAnimationFrame(loop)};loop()}
+  const sl=t.querySelector('.slots');
+  if(sl&&!reduce&&matchMedia('(hover:none)').matches){sl.addEventListener('scroll',()=>{const r=t.getBoundingClientRect();gems.forEach(g=>{const b=g.getBoundingClientRect();const dx=((b.left+b.width/2)-(r.left+r.width/2))/r.width;g.style.setProperty('--ry',(-dx*36)+'deg')})},{passive:true});sl.dispatchEvent(new Event('scroll'))}
+});
+
+/* ---------- vendi il tuo oro: quotazione del giorno + stima ---------- */
+const calc=document.getElementById('calc');
+if(calc){
+  const OZ=31.1034768;
+  const PUR={au:[['24 kt',0.999],['22 kt',0.916],['18 kt',0.750],['14 kt',0.585],['9 kt',0.375]],ag:[['999',0.999],['925',0.925],['800',0.800]]};
+  const eur=v=>v.toLocaleString('it-IT',{style:'currency',currency:'EUR',minimumFractionDigits:2,maximumFractionDigits:2});
+  let price={au:null,ag:null}, date='';
+  const purs=document.getElementById('purs'), g=document.getElementById('g');
+  const drawPurs=()=>{const m=calc.querySelector('input[name=m]:checked').value;
+    purs.innerHTML=PUR[m].map(([l,p],i)=>`<input type="radio" name="p" id="p${i}" value="${p}"${(m==='au'?i===2:i===1)?' checked':''}><label for="p${i}">${l}</label>`).join('')};
+  const upd=()=>{
+    const m=calc.querySelector('input[name=m]:checked').value, p=+((calc.querySelector('input[name=p]:checked')||{}).value||0), gr=Math.max(0,parseFloat(String(g.value).replace(',','.'))||0);
+    const out=document.getElementById('r-val'), det=document.getElementById('r-det');
+    if(price[m]==null){out.textContent='—';det.textContent='Quotazione non disponibile in questo momento: chiamaci per una valutazione.';return}
+    const v=gr*p*price[m];
+    out.textContent=eur(v);
+    det.textContent=`${gr.toLocaleString('it-IT')} g × titolo ${(p*1000).toFixed(0)}‰ × ${eur(price[m])} al grammo`;
+  };
+  calc.addEventListener('change',e=>{if(e.target.name==='m')drawPurs();upd()});
+  g.addEventListener('input',upd);
+  drawPurs(); upd();
+  const get=async c=>{
+    const urls=[`https://latest.currency-api.pages.dev/v1/currencies/${c}.min.json`,`https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/${c}.min.json`];
+    for(const u of urls){try{const r=await fetch(u,{cache:'no-store'});if(r.ok){const d=await r.json();if(d&&d[c]&&d[c].eur)return {v:d[c].eur/OZ,date:d.date}}}catch(_){}}
+    return null;
+  };
+  Promise.all([get('xau'),get('xag')]).then(([au,ag])=>{
+    const meta=document.getElementById('q-meta');
+    if(!au&&!ag){meta.textContent='Quotazione non disponibile in questo momento. Chiamaci per una valutazione.';['q-au24','q-au18','q-ag925'].forEach(id=>document.getElementById(id).textContent='—');upd();return}
+    if(au){price.au=au.v;document.getElementById('q-au24').textContent=eur(au.v*0.999);document.getElementById('q-au18').textContent=eur(au.v*0.75)}
+    if(ag){price.ag=ag.v;document.getElementById('q-ag925').textContent=eur(ag.v*0.925)}
+    date=(au||ag).date; const d=date?new Date(date+'T12:00:00').toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'}):'';
+    meta.textContent=`Quotazione di mercato del metallo aggiornata al ${d}. Valori indicativi, non sono un'offerta d'acquisto.`;
+    upd();
+  });
+}
 }
