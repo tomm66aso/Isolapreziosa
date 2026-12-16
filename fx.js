@@ -16,8 +16,8 @@ if(intro){
     root.classList.add('lock');
     intro.classList.add('play');
     let done=false;
-    const end=()=>{if(done)return;done=true;intro.classList.add('out');root.classList.remove('lock');setTimeout(go,250);setTimeout(()=>intro.remove(),1100)};
-    setTimeout(end,3600);
+    const end=()=>{if(done)return;done=true;intro.classList.add('out');root.classList.remove('lock');setTimeout(go,350);setTimeout(()=>intro.remove(),1200)};
+    setTimeout(end,4300);
     intro.addEventListener('click',end);
   }
 }
@@ -40,11 +40,11 @@ if(cur){
 }else go();
 
 /* ---------- 3. filo di perle: oscilla con lo scorrimento ---------- */
-const strand=document.querySelector('.strand');
+const strand=document.querySelector('.neck');
 let lastY=scrollY,vel=0,sw=0,raf=0;
 const tick=()=>{
   vel*=.9; sw+= (vel-sw)*.12;
-  if(strand) strand.style.transform=`translateY(${Math.max(-14,Math.min(14,sw*1.2))}px) skewX(${Math.max(-3,Math.min(3,sw*.25))}deg)`;
+  if(strand) strand.style.rotate=`${Math.max(-3,Math.min(3,sw*.12))}deg`;
   if(Math.abs(sw)>.02||Math.abs(vel)>.02) raf=requestAnimationFrame(tick); else raf=0;
 };
 /* indicatore: filo che si riempie di perle */

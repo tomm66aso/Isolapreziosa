@@ -92,18 +92,26 @@ svg.emb{aspect-ratio:1377/1146}svg.wm{aspect-ratio:3743/764}
 /* apertura */
 #intro{position:fixed;inset:0;z-index:100;background:var(--bg);display:none;place-items:center;cursor:pointer}
 #intro.play{display:grid}
-#intro.out{opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s .9s}
+#intro{background:radial-gradient(120% 80% at 50% 42%,light-dark(#FBF7F0,#1C1915),var(--bg))}
+#intro.out{transform:translateY(calc(-100% - 40px));transition:transform 1s cubic-bezier(.75,0,.2,1)}
+#intro .ival{position:absolute;left:0;right:0;bottom:-36px;height:36px;color:light-dark(#F6F1E8,#12100E)}#intro .ival svg{width:100%;height:100%;display:block}
 #intro .stage{position:relative;width:min(78vw,520px);aspect-ratio:1.25;display:grid;place-items:center}
-#intro .shell{position:absolute;width:62%;left:19%;top:18%;overflow:visible;animation:shOut .6s ease 1.25s forwards}
+#intro .shell{position:absolute;width:62%;left:19%;top:18%;overflow:visible;animation:shIn .8s cubic-bezier(.2,.7,.2,1) both,shOut .6s ease 1.45s forwards}
+@keyframes shIn{from{opacity:0;transform:scale(.85) translateY(14px)}}
 #intro .shell .lid{transform-origin:100px 112px;transform:scaleY(.08);animation:lid 1s cubic-bezier(.6,0,.2,1) .15s forwards}
 #intro .shell .pearl{transform-origin:100px 104px;transform:scale(0) translateY(10px);animation:prl .7s cubic-bezier(.3,1.5,.5,1) .7s forwards}
 #intro .shell .glow{opacity:0;animation:glow 1s ease .8s forwards}
+#intro .shell .rays{opacity:0;transform-origin:100px 102px;animation:rays 1.1s ease-out .85s forwards}
+#intro .shell .spark{opacity:0;transform-origin:94px 95px;transform-box:view-box;animation:spark .9s ease-out 1.05s forwards}
+@keyframes rays{0%{opacity:0;transform:scale(.6)}40%{opacity:.9}100%{opacity:0;transform:scale(1.25)}}
+@keyframes spark{0%{opacity:0;transform:scale(0) rotate(0)}35%{opacity:1;transform:scale(1.1) rotate(25deg)}100%{opacity:0;transform:scale(.3) rotate(60deg)}}
 #intro .logo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6%;color:var(--ink)}
 #intro .logo svg{overflow:visible}
 #intro .logo .e{width:42%}#intro .logo .w{width:100%}
 #intro .logo path{fill:currentColor;fill-opacity:0;stroke:currentColor;stroke-width:4;stroke-dasharray:1;stroke-dashoffset:1}
-#intro .logo .e path{animation:draw 1.3s cubic-bezier(.5,0,.3,1) 1.35s forwards,fillin .6s ease 2.3s forwards}
-#intro .logo .w path{stroke-width:5;animation:draw 1.5s cubic-bezier(.45,0,.3,1) 1.7s forwards,fillin .6s ease 2.8s forwards}
+#intro .logo .e path{animation:draw 1.3s cubic-bezier(.5,0,.3,1) 1.5s forwards,fillin .6s ease 2.45s forwards}
+#intro .logo path.sw{fill-opacity:1;stroke:none;animation:none}
+#intro .logo .w path:not(.sw){stroke-width:5;animation:draw 1.5s cubic-bezier(.45,0,.3,1) 1.75s forwards,fillin .6s ease 2.8s forwards}
 #intro .skip{position:absolute;bottom:28px;left:0;right:0;text-align:center;font-size:12px;letter-spacing:.2em;color:var(--soft);opacity:0;animation:fillin 1s ease 1.2s forwards}
 @keyframes lid{to{transform:scaleY(1)}}
 @keyframes prl{to{transform:scale(1) translateY(0)}}
@@ -130,7 +138,7 @@ svg.emb{aspect-ratio:1377/1146}svg.wm{aspect-ratio:3743/764}
 .js .hero .emb,.js .hero h1,.js .hero .tag,.js .hero .lead,.js .hero .btns{opacity:0}
 .go .hero h1{animation-delay:.12s}.go .hero .tag{animation-delay:.24s}.go .hero .lead{animation-delay:.34s}.go .hero .btns{animation-delay:.44s}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-#thread{position:fixed;right:clamp(6px,1.4vw,22px);top:22vh;height:56vh;width:10px;z-index:15;display:flex;flex-direction:column;justify-content:space-between;align-items:center;opacity:0;transition:opacity .6s;pointer-events:none}
+#thread-old{position:fixed;right:clamp(6px,1.4vw,22px);top:22vh;height:56vh;width:10px;z-index:15;display:flex;flex-direction:column;justify-content:space-between;align-items:center;opacity:0;transition:opacity .6s;pointer-events:none}
 #thread.vis{opacity:1}
 #thread::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--line)}
 #thread i{position:relative;width:7px;height:7px;border-radius:50%;background:transparent;border:1px solid var(--line);transform:scale(.6);transition:transform .4s cubic-bezier(.3,1.6,.5,1),background .4s,border-color .4s}
@@ -151,4 +159,4 @@ svg.emb{aspect-ratio:1377/1146}svg.wm{aspect-ratio:3743/764}
 .rv{opacity:0;transform:translateY(26px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 .world.rv:nth-child(2){transition-delay:.12s}.world.rv:nth-child(3){transition-delay:.24s}
-@media (prefers-reduced-motion:reduce){#intro,#curtain,#thread{display:none!important}.js .strand .pp,.js .hero *{opacity:1!important;transform:none!important}.rule,.shine{animation:none!important;background:none!important;-webkit-text-fill-color:currentColor!important}.rule{color:var(--gold)}}
+@media (prefers-reduced-motion:reduce){#intro,#curtain,#thread-old{display:none!important}.js .strand .pp,.js .hero *{opacity:1!important;transform:none!important}.rule,.shine{animation:none!important;background:none!important;-webkit-text-fill-color:currentColor!important}.rule{color:var(--gold)}}
