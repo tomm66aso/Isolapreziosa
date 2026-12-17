@@ -4,27 +4,17 @@
   {
    "id": "oro",
    "nome": "Oro",
-   "testo": "Catenine sottili, pendenti, anelli e bracciali in oro. Linee pulite per tutti i giorni e pezzi importanti per le occasioni da ricordare."
-  },
-  {
-   "id": "corallo",
-   "nome": "Corallo",
-   "testo": "Il corallo è il nostro simbolo: rametti, sfere e pendenti dal rosso caldo e profondo, un gioiello che porta con sé il mare."
-  },
-  {
-   "id": "perle",
-   "nome": "Perle",
-   "testo": "La luce morbida della perla non passa mai di moda: fili, punti luce e pendenti per una sposa, una ricorrenza o un regalo da tramandare."
-  },
-  {
-   "id": "pietre",
-   "nome": "Pietre colorate",
-   "testo": "Pietre dai toni miele, viola e verde, per portare colore e luce vicino al viso."
+   "testo": "Catenine, anelli, bracciali e orecchini in oro, con perle, corallo e pietre colorate. Linee pulite per tutti i giorni e pezzi importanti per le occasioni da ricordare."
   },
   {
    "id": "argento",
-   "nome": "Argento e regali",
-   "testo": "Bracciali, cornici e piccoli oggetti preziosi: l'idea giusta quando si cerca un regalo elegante."
+   "nome": "Argento",
+   "testo": "Bracciali, ciondoli, anelli e piccoli oggetti in argento: l'idea giusta per un regalo elegante."
+  },
+  {
+   "id": "usato",
+   "nome": "Usato selezionato",
+   "testo": "Gioielli usati, controllati e rimessi a nuovo in bottega: pezzi con una storia, a un prezzo più accessibile."
   }
  ],
  "prodotti": [
@@ -63,31 +53,9 @@
   },
   {
    "id": "oro-4",
-   "nome": "Bracciale rigido",
+   "nome": "Pendente a rametto di corallo",
    "collezione": "oro",
    "collezioneNome": "Oro",
-   "descrizione": "Un bracciale rigido dalla superficie lucida, da solo o in coppia.",
-   "prezzo": null,
-   "foto": null,
-   "disegno": "<svg viewBox=\"0 0 200 200\" aria-hidden=\"true\"><ellipse cx=\"100\" cy=\"104\" rx=\"72\" ry=\"46\" fill=\"none\" stroke=\"url(#jg)\" stroke-width=\"14\"/><ellipse cx=\"100\" cy=\"104\" rx=\"72\" ry=\"46\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\".35\" stroke-width=\"2\" stroke-dasharray=\"60 400\" stroke-dashoffset=\"-20\"/></svg>",
-   "esempio": true
-  },
-  {
-   "id": "corallo-1",
-   "nome": "Collana di sfere",
-   "collezione": "corallo",
-   "collezioneNome": "Corallo",
-   "descrizione": "Sfere di corallo rosso infilate una per una.",
-   "prezzo": null,
-   "foto": null,
-   "disegno": "<svg viewBox=\"0 0 200 200\" aria-hidden=\"true\"><path d=\"M28 40 Q100 190 172 40\" fill=\"none\" stroke=\"#C9B48A\" stroke-width=\".8\"/><circle cx=\"28.0\" cy=\"40.0\" r=\"9\" fill=\"url(#jc)\"/><circle cx=\"24.9\" cy=\"36.6\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"29.8\" cy=\"61.4\" r=\"9\" fill=\"url(#jc)\"/><circle cx=\"26.7\" cy=\"57.9\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"35.1\" cy=\"81.7\" r=\"9\" fill=\"url(#jc)\"/><circle cx=\"32.0\" cy=\"78.2\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"43.7\" cy=\"99.9\" r=\"9\" fill=\"url(#jc)\"/><circle cx=\"40.6\" cy=\"96.4\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"55.1\" cy=\"115.1\" r=\"9\" fill=\"url(#jc)\"/><circle cx=\"52.0\" cy=\"111.6\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"68.8\" cy=\"126.5\" r=\"9\" fill=\"url(#jc)\"/><circle cx=\"65.6\" cy=\"123.1\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"84.0\" cy=\"133.6\" r=\"9\" fill=\"url(#jc)\"/><circle cx=\"80.8\" cy=\"130.2\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"100.0\" cy=\"136.0\" r=\"9\" fill=\"url(#jc)\"/><circle cx=\"96.8\" cy=\"132.6\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"116.0\" cy=\"133.6\" r=\"9\" fill=\"url(#jc)\"/><circle cx=\"112.9\" cy=\"130.2\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"131.2\" cy=\"126.5\" r=\"9\" fill=\"url(#jc)\"/><circle cx=\"128.1\" cy=\"123.1\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"144.9\" cy=\"115.1\" r=\"9\" fill=\"url(#jc)\"/><circle cx=\"141.7\" cy=\"111.6\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"156.3\" cy=\"99.9\" r=\"9\" fill=\"url(#jc)\"/><circle cx=\"153.1\" cy=\"96.4\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"164.9\" cy=\"81.7\" r=\"9\" fill=\"url(#jc)\"/><circle cx=\"161.7\" cy=\"78.2\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"170.2\" cy=\"61.4\" r=\"9\" fill=\"url(#jc)\"/><circle cx=\"167.0\" cy=\"57.9\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"172.0\" cy=\"40.0\" r=\"9\" fill=\"url(#jc)\"/><circle cx=\"168.8\" cy=\"36.6\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/></svg>",
-   "esempio": true
-  },
-  {
-   "id": "corallo-2",
-   "nome": "Pendente a rametto",
-   "collezione": "corallo",
-   "collezioneNome": "Corallo",
    "descrizione": "Un piccolo ramo di corallo su una catenina sottile: il nostro simbolo, da portare.",
    "prezzo": null,
    "foto": null,
@@ -95,43 +63,21 @@
    "esempio": true
   },
   {
-   "id": "corallo-3",
-   "nome": "Orecchini a goccia",
-   "collezione": "corallo",
-   "collezioneNome": "Corallo",
-   "descrizione": "Gocce che si muovono con te e prendono la luce.",
-   "prezzo": null,
-   "foto": null,
-   "disegno": "<svg viewBox=\"0 0 200 200\" aria-hidden=\"true\"><circle cx=\"66\" cy=\"40\" r=\"6\" fill=\"url(#jg)\"/><path d=\"M66 46 L66 70\" stroke=\"url(#jg)\" stroke-width=\"2\"/><path d=\"M66 72 C88 98 90 126 66 146 C42 126 44 98 66 72Z\" fill=\"url(#jc)\"/><circle cx=\"58.3\" cy=\"109.6\" r=\"4.8\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"134\" cy=\"40\" r=\"6\" fill=\"url(#jg)\"/><path d=\"M134 46 L134 70\" stroke=\"url(#jg)\" stroke-width=\"2\"/><path d=\"M134 72 C156 98 158 126 134 146 C110 126 112 98 134 72Z\" fill=\"url(#jc)\"/><circle cx=\"126.3\" cy=\"109.6\" r=\"4.8\" fill=\"#fff\" opacity=\".85\"/></svg>",
-   "esempio": true
-  },
-  {
-   "id": "corallo-4",
-   "nome": "Anello con cabochon",
-   "collezione": "corallo",
-   "collezioneNome": "Corallo",
-   "descrizione": "Un cabochon liscio incastonato in oro.",
-   "prezzo": null,
-   "foto": null,
-   "disegno": "<svg viewBox=\"0 0 200 200\" aria-hidden=\"true\"><ellipse cx=\"100\" cy=\"122\" rx=\"52\" ry=\"50\" fill=\"none\" stroke=\"url(#jg)\" stroke-width=\"9\"/><ellipse cx=\"98\" cy=\"120\" rx=\"52\" ry=\"50\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\".3\" stroke-width=\"1.2\"/><path d=\"M84 76 L100 62 L116 76\" fill=\"none\" stroke=\"url(#jg)\" stroke-width=\"5\" stroke-linejoin=\"round\"/><ellipse cx=\"100\" cy=\"56\" rx=\"22\" ry=\"17\" fill=\"url(#jc)\"/><circle cx=\"94.0\" cy=\"49.5\" r=\"3.7\" fill=\"#fff\" opacity=\".85\"/></svg>",
-   "esempio": true
-  },
-  {
-   "id": "perle-1",
+   "id": "oro-5",
    "nome": "Filo di perle",
-   "collezione": "perle",
-   "collezioneNome": "Perle",
-   "descrizione": "Il filo di perle, eleganza senza tempo.",
+   "collezione": "oro",
+   "collezioneNome": "Oro",
+   "descrizione": "Il filo di perle con chiusura in oro, eleganza senza tempo.",
    "prezzo": null,
    "foto": null,
    "disegno": "<svg viewBox=\"0 0 200 200\" aria-hidden=\"true\"><path d=\"M28 40 Q100 190 172 40\" fill=\"none\" stroke=\"#C9B48A\" stroke-width=\".8\"/><circle cx=\"28.0\" cy=\"40.0\" r=\"9\" fill=\"url(#jp)\"/><circle cx=\"24.9\" cy=\"36.6\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"29.4\" cy=\"58.7\" r=\"9\" fill=\"url(#jp)\"/><circle cx=\"26.2\" cy=\"55.3\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"33.5\" cy=\"76.7\" r=\"9\" fill=\"url(#jp)\"/><circle cx=\"30.3\" cy=\"73.3\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"40.1\" cy=\"93.3\" r=\"9\" fill=\"url(#jp)\"/><circle cx=\"37.0\" cy=\"89.9\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"49.1\" cy=\"107.9\" r=\"9\" fill=\"url(#jp)\"/><circle cx=\"45.9\" cy=\"104.5\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"60.0\" cy=\"119.8\" r=\"9\" fill=\"url(#jp)\"/><circle cx=\"56.8\" cy=\"116.4\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"72.4\" cy=\"128.7\" r=\"9\" fill=\"url(#jp)\"/><circle cx=\"69.3\" cy=\"125.3\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"86.0\" cy=\"134.2\" r=\"9\" fill=\"url(#jp)\"/><circle cx=\"82.8\" cy=\"130.7\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"100.0\" cy=\"136.0\" r=\"9\" fill=\"url(#jp)\"/><circle cx=\"96.8\" cy=\"132.6\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"114.0\" cy=\"134.2\" r=\"9\" fill=\"url(#jp)\"/><circle cx=\"110.9\" cy=\"130.7\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"127.6\" cy=\"128.7\" r=\"9\" fill=\"url(#jp)\"/><circle cx=\"124.4\" cy=\"125.3\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"140.0\" cy=\"119.8\" r=\"9\" fill=\"url(#jp)\"/><circle cx=\"136.9\" cy=\"116.4\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"150.9\" cy=\"107.9\" r=\"9\" fill=\"url(#jp)\"/><circle cx=\"147.8\" cy=\"104.5\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"159.9\" cy=\"93.3\" r=\"9\" fill=\"url(#jp)\"/><circle cx=\"156.7\" cy=\"89.9\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"166.5\" cy=\"76.7\" r=\"9\" fill=\"url(#jp)\"/><circle cx=\"163.4\" cy=\"73.3\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"170.6\" cy=\"58.7\" r=\"9\" fill=\"url(#jp)\"/><circle cx=\"167.5\" cy=\"55.3\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"172.0\" cy=\"40.0\" r=\"9\" fill=\"url(#jp)\"/><circle cx=\"168.8\" cy=\"36.6\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/></svg>",
    "esempio": true
   },
   {
-   "id": "perle-2",
-   "nome": "Punti luce",
-   "collezione": "perle",
-   "collezioneNome": "Perle",
+   "id": "oro-6",
+   "nome": "Punti luce con perla",
+   "collezione": "oro",
+   "collezioneNome": "Oro",
    "descrizione": "Due perle semplici, perfette ogni giorno.",
    "prezzo": null,
    "foto": null,
@@ -139,10 +85,10 @@
    "esempio": true
   },
   {
-   "id": "perle-3",
+   "id": "oro-7",
    "nome": "Pendente con perla",
-   "collezione": "perle",
-   "collezioneNome": "Perle",
+   "collezione": "oro",
+   "collezioneNome": "Oro",
    "descrizione": "Una perla sola, sospesa su una catenina sottile.",
    "prezzo": null,
    "foto": null,
@@ -150,10 +96,10 @@
    "esempio": true
   },
   {
-   "id": "perle-4",
+   "id": "oro-8",
    "nome": "Anello con perla",
-   "collezione": "perle",
-   "collezioneNome": "Perle",
+   "collezione": "oro",
+   "collezioneNome": "Oro",
    "descrizione": "Un anello in oro con una perla al centro.",
    "prezzo": null,
    "foto": null,
@@ -161,10 +107,10 @@
    "esempio": true
   },
   {
-   "id": "pietre-1",
+   "id": "oro-9",
    "nome": "Goccia di ametista",
-   "collezione": "pietre",
-   "collezioneNome": "Pietre colorate",
+   "collezione": "oro",
+   "collezioneNome": "Oro",
    "descrizione": "Una goccia viola intenso su una catenina d'oro.",
    "prezzo": null,
    "foto": null,
@@ -172,10 +118,10 @@
    "esempio": true
   },
   {
-   "id": "pietre-2",
+   "id": "oro-10",
    "nome": "Orecchini verdi",
-   "collezione": "pietre",
-   "collezioneNome": "Pietre colorate",
+   "collezione": "oro",
+   "collezioneNome": "Oro",
    "descrizione": "Orecchini con pietre verdi a goccia.",
    "prezzo": null,
    "foto": null,
@@ -183,10 +129,10 @@
    "esempio": true
   },
   {
-   "id": "pietre-3",
+   "id": "oro-11",
    "nome": "Anello color miele",
-   "collezione": "pietre",
-   "collezioneNome": "Pietre colorate",
+   "collezione": "oro",
+   "collezioneNome": "Oro",
    "descrizione": "Una pietra dai riflessi miele, calda e luminosa.",
    "prezzo": null,
    "foto": null,
@@ -195,9 +141,9 @@
   },
   {
    "id": "argento-1",
-   "nome": "Bracciale",
+   "nome": "Bracciale rigido",
    "collezione": "argento",
-   "collezioneNome": "Argento e regali",
+   "collezioneNome": "Argento",
    "descrizione": "Bracciale rigido in argento lucido.",
    "prezzo": null,
    "foto": null,
@@ -206,9 +152,42 @@
   },
   {
    "id": "argento-2",
+   "nome": "Ciondolo a cuore",
+   "collezione": "argento",
+   "collezioneNome": "Argento",
+   "descrizione": "Un cuore d'argento su catenina, il pensiero giusto.",
+   "prezzo": null,
+   "foto": null,
+   "disegno": "<svg viewBox=\"0 0 200 200\" aria-hidden=\"true\"><path d=\"M30 6 C40 60 70 108 100 118\" fill=\"none\" stroke=\"url(#js)\" stroke-width=\"1.6\" stroke-dasharray=\"3 1.4\"/><path d=\"M170 6 C160 60 130 108 100 118\" fill=\"none\" stroke=\"url(#js)\" stroke-width=\"1.6\" stroke-dasharray=\"3 1.4\"/><circle cx=\"100\" cy=\"124\" r=\"5\" fill=\"none\" stroke=\"url(#js)\" stroke-width=\"2\"/><path d=\"M100 178 C70 156 66 136 80 130 C90 126 98 132 100 140 C102 132 110 126 120 130 C134 136 130 156 100 178Z\" fill=\"url(#js)\"/></svg>",
+   "esempio": true
+  },
+  {
+   "id": "argento-3",
+   "nome": "Cerchi in argento",
+   "collezione": "argento",
+   "collezioneNome": "Argento",
+   "descrizione": "Orecchini a cerchio in argento, leggeri e luminosi.",
+   "prezzo": null,
+   "foto": null,
+   "disegno": "<svg viewBox=\"0 0 200 200\" aria-hidden=\"true\"><circle cx=\"64\" cy=\"40\" r=\"5\" fill=\"url(#js)\"/><circle cx=\"64\" cy=\"98\" r=\"40\" fill=\"none\" stroke=\"url(#js)\" stroke-width=\"6\"/><path d=\"M30 78 A40 40 0 0 1 74 58\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\".5\" stroke-width=\"1.4\"/><circle cx=\"136\" cy=\"40\" r=\"5\" fill=\"url(#js)\"/><circle cx=\"136\" cy=\"98\" r=\"40\" fill=\"none\" stroke=\"url(#js)\" stroke-width=\"6\"/><path d=\"M102 78 A40 40 0 0 1 146 58\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\".5\" stroke-width=\"1.4\"/></svg>",
+   "esempio": true
+  },
+  {
+   "id": "argento-4",
+   "nome": "Anello in argento",
+   "collezione": "argento",
+   "collezioneNome": "Argento",
+   "descrizione": "Un anello sottile in argento con un piccolo punto luce.",
+   "prezzo": null,
+   "foto": null,
+   "disegno": "<svg viewBox=\"0 0 200 200\" aria-hidden=\"true\"><ellipse cx=\"100\" cy=\"122\" rx=\"52\" ry=\"50\" fill=\"none\" stroke=\"url(#js)\" stroke-width=\"9\"/><ellipse cx=\"98\" cy=\"120\" rx=\"52\" ry=\"50\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\".3\" stroke-width=\"1.2\"/><path d=\"M84 76 L100 62 L116 76\" fill=\"none\" stroke=\"url(#js)\" stroke-width=\"5\" stroke-linejoin=\"round\"/><circle cx=\"100\" cy=\"64\" r=\"10\" fill=\"url(#jd)\"/><circle cx=\"96.5\" cy=\"60.2\" r=\"2.2\" fill=\"#fff\" opacity=\".85\"/></svg>",
+   "esempio": true
+  },
+  {
+   "id": "argento-5",
    "nome": "Cornice",
    "collezione": "argento",
-   "collezioneNome": "Argento e regali",
+   "collezioneNome": "Argento",
    "descrizione": "Una cornice in argento, il regalo per un ricordo importante.",
    "prezzo": null,
    "foto": null,
@@ -216,14 +195,47 @@
    "esempio": true
   },
   {
-   "id": "argento-3",
-   "nome": "Ciondolo a cuore",
-   "collezione": "argento",
-   "collezioneNome": "Argento e regali",
-   "descrizione": "Un cuore d'argento su catenina, il pensiero giusto.",
+   "id": "usato-1",
+   "nome": "Bracciale rigido in oro",
+   "collezione": "usato",
+   "collezioneNome": "Usato selezionato",
+   "descrizione": "Usato selezionato, controllato e lucidato in bottega.",
    "prezzo": null,
    "foto": null,
-   "disegno": "<svg viewBox=\"0 0 200 200\" aria-hidden=\"true\"><path d=\"M30 6 C40 60 70 108 100 118\" fill=\"none\" stroke=\"url(#js)\" stroke-width=\"1.6\" stroke-dasharray=\"3 1.4\"/><path d=\"M170 6 C160 60 130 108 100 118\" fill=\"none\" stroke=\"url(#js)\" stroke-width=\"1.6\" stroke-dasharray=\"3 1.4\"/><circle cx=\"100\" cy=\"124\" r=\"5\" fill=\"none\" stroke=\"url(#js)\" stroke-width=\"2\"/><path d=\"M100 178 C70 156 66 136 80 130 C90 126 98 132 100 140 C102 132 110 126 120 130 C134 136 130 156 100 178Z\" fill=\"url(#js)\"/></svg>",
+   "disegno": "<svg viewBox=\"0 0 200 200\" aria-hidden=\"true\"><ellipse cx=\"100\" cy=\"104\" rx=\"72\" ry=\"46\" fill=\"none\" stroke=\"url(#jg)\" stroke-width=\"14\"/><ellipse cx=\"100\" cy=\"104\" rx=\"72\" ry=\"46\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\".35\" stroke-width=\"2\" stroke-dasharray=\"60 400\" stroke-dashoffset=\"-20\"/></svg>",
+   "esempio": true
+  },
+  {
+   "id": "usato-2",
+   "nome": "Collana di sfere di corallo",
+   "collezione": "usato",
+   "collezioneNome": "Usato selezionato",
+   "descrizione": "Usato selezionato: corallo rosso con chiusura in oro.",
+   "prezzo": null,
+   "foto": null,
+   "disegno": "<svg viewBox=\"0 0 200 200\" aria-hidden=\"true\"><path d=\"M28 40 Q100 190 172 40\" fill=\"none\" stroke=\"#C9B48A\" stroke-width=\".8\"/><circle cx=\"28.0\" cy=\"40.0\" r=\"9\" fill=\"url(#jc)\"/><circle cx=\"24.9\" cy=\"36.6\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"29.8\" cy=\"61.4\" r=\"9\" fill=\"url(#jc)\"/><circle cx=\"26.7\" cy=\"57.9\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"35.1\" cy=\"81.7\" r=\"9\" fill=\"url(#jc)\"/><circle cx=\"32.0\" cy=\"78.2\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"43.7\" cy=\"99.9\" r=\"9\" fill=\"url(#jc)\"/><circle cx=\"40.6\" cy=\"96.4\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"55.1\" cy=\"115.1\" r=\"9\" fill=\"url(#jc)\"/><circle cx=\"52.0\" cy=\"111.6\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"68.8\" cy=\"126.5\" r=\"9\" fill=\"url(#jc)\"/><circle cx=\"65.6\" cy=\"123.1\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"84.0\" cy=\"133.6\" r=\"9\" fill=\"url(#jc)\"/><circle cx=\"80.8\" cy=\"130.2\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"100.0\" cy=\"136.0\" r=\"9\" fill=\"url(#jc)\"/><circle cx=\"96.8\" cy=\"132.6\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"116.0\" cy=\"133.6\" r=\"9\" fill=\"url(#jc)\"/><circle cx=\"112.9\" cy=\"130.2\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"131.2\" cy=\"126.5\" r=\"9\" fill=\"url(#jc)\"/><circle cx=\"128.1\" cy=\"123.1\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"144.9\" cy=\"115.1\" r=\"9\" fill=\"url(#jc)\"/><circle cx=\"141.7\" cy=\"111.6\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"156.3\" cy=\"99.9\" r=\"9\" fill=\"url(#jc)\"/><circle cx=\"153.1\" cy=\"96.4\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"164.9\" cy=\"81.7\" r=\"9\" fill=\"url(#jc)\"/><circle cx=\"161.7\" cy=\"78.2\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"170.2\" cy=\"61.4\" r=\"9\" fill=\"url(#jc)\"/><circle cx=\"167.0\" cy=\"57.9\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"172.0\" cy=\"40.0\" r=\"9\" fill=\"url(#jc)\"/><circle cx=\"168.8\" cy=\"36.6\" r=\"2.0\" fill=\"#fff\" opacity=\".85\"/></svg>",
+   "esempio": true
+  },
+  {
+   "id": "usato-3",
+   "nome": "Orecchini a goccia di corallo",
+   "collezione": "usato",
+   "collezioneNome": "Usato selezionato",
+   "descrizione": "Usato selezionato, controllato e rimesso a nuovo.",
+   "prezzo": null,
+   "foto": null,
+   "disegno": "<svg viewBox=\"0 0 200 200\" aria-hidden=\"true\"><circle cx=\"66\" cy=\"40\" r=\"6\" fill=\"url(#jg)\"/><path d=\"M66 46 L66 70\" stroke=\"url(#jg)\" stroke-width=\"2\"/><path d=\"M66 72 C88 98 90 126 66 146 C42 126 44 98 66 72Z\" fill=\"url(#jc)\"/><circle cx=\"58.3\" cy=\"109.6\" r=\"4.8\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"134\" cy=\"40\" r=\"6\" fill=\"url(#jg)\"/><path d=\"M134 46 L134 70\" stroke=\"url(#jg)\" stroke-width=\"2\"/><path d=\"M134 72 C156 98 158 126 134 146 C110 126 112 98 134 72Z\" fill=\"url(#jc)\"/><circle cx=\"126.3\" cy=\"109.6\" r=\"4.8\" fill=\"#fff\" opacity=\".85\"/></svg>",
+   "esempio": true
+  },
+  {
+   "id": "usato-4",
+   "nome": "Anello con cabochon",
+   "collezione": "usato",
+   "collezioneNome": "Usato selezionato",
+   "descrizione": "Usato selezionato: un cabochon di corallo incastonato in oro.",
+   "prezzo": null,
+   "foto": null,
+   "disegno": "<svg viewBox=\"0 0 200 200\" aria-hidden=\"true\"><ellipse cx=\"100\" cy=\"122\" rx=\"52\" ry=\"50\" fill=\"none\" stroke=\"url(#jg)\" stroke-width=\"9\"/><ellipse cx=\"98\" cy=\"120\" rx=\"52\" ry=\"50\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\".3\" stroke-width=\"1.2\"/><path d=\"M84 76 L100 62 L116 76\" fill=\"none\" stroke=\"url(#jg)\" stroke-width=\"5\" stroke-linejoin=\"round\"/><ellipse cx=\"100\" cy=\"56\" rx=\"22\" ry=\"17\" fill=\"url(#jc)\"/><circle cx=\"94.0\" cy=\"49.5\" r=\"3.7\" fill=\"#fff\" opacity=\".85\"/></svg>",
    "esempio": true
   }
  ]

@@ -134,23 +134,28 @@ if(calc){
   });
 }
 
-/* ---------- scatoline: si aprono scorrendo ---------- */
+/* ---------- scatoline: il coperchio segue lo scorrimento ---------- */
 const boxes=[...document.querySelectorAll('.box')];
 if(boxes.length){
+  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  let sraf=0;
+  const scrub=()=>{sraf=0;const vh=innerHeight;
+    boxes.forEach(b=>{if(b.hidden||b.classList.contains('open'))return;
+      const r=b.getBoundingClientRect(); if(r.bottom<-200||r.top>vh+200)return;
+      const col=Math.round(r.left/Math.max(1,r.width))%4;
+      let p=(vh*.98-r.top)/(vh*.98-vh*.42)-col*.07; p=Math.max(0,Math.min(1,p));
+      b.style.setProperty('--o',ease(p).toFixed(3));
+      if(p>=.99&&!b.classList.contains('full'))b.classList.add('full'); else if(p<.6)b.classList.remove('full');
+    })};
   if(reduce) boxes.forEach(b=>b.classList.add('open'));
-  else{
-    let q=[],t=0;
-    const flush=()=>{const b=q.shift();if(b)b.classList.add('open');t=q.length?setTimeout(flush,140):0};
-    const bo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){bo.unobserve(e.target);q.push(e.target);if(!t)t=setTimeout(flush,120)}}),{threshold:.55});
-    boxes.forEach(b=>bo.observe(b));
-  }
+  else{addEventListener('scroll',()=>{if(!sraf)sraf=requestAnimationFrame(scrub)},{passive:true});addEventListener('resize',scrub);scrub();}
   const chips=document.getElementById('chips'), intro=document.getElementById('cintro'), cnt=document.getElementById('count');
   const setCount=()=>{if(cnt){const n=boxes.filter(b=>!b.hidden).length;cnt.textContent=n+(n===1?' gioiello':' gioielli')}};
   if(chips){
     const cols=JSON.parse(chips.dataset.cols||'{}');
     const apply=c=>{
       chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));
-      boxes.forEach(b=>{const show=!c||b.dataset.c===c;b.hidden=!show;if(show&&!reduce){b.classList.remove('open');requestAnimationFrame(()=>setTimeout(()=>b.classList.add('open'),60+Math.random()*260))}});
+      boxes.forEach(b=>{const show=!c||b.dataset.c===c;b.hidden=!show;b.classList.remove('full');if(!reduce)b.classList.remove('open')});requestAnimationFrame(()=>window.dispatchEvent(new Event('scroll')));
       intro.querySelector('h2').textContent=c?cols[c][0]:'Tutte le scatoline';
       intro.querySelector('p').textContent=c?cols[c][1]:'Scorri e lasciale aprire. Tocca una scatolina per vedere il gioiello da vicino.';
       setCount(); try{history.replaceState(null,'',c?'#'+c:location.pathname)}catch(_){}
@@ -170,7 +175,8 @@ if(boxes.length){
       $('pd-v').innerHTML=b.querySelector('.cushion').innerHTML;
       const wa=$('pd-wa'); const num=(window.WA_NUMBERS||[])[0];
       if(num){wa.hidden=false;wa.href='https://wa.me/'+num.n+'?text='+encodeURIComponent('Buongiorno, vorrei informazioni su: '+b.querySelector('h3').textContent)}
-      setTimeout(()=>{try{pd.showModal()}catch(_){pd.setAttribute('open','')}},b.classList.contains('open')?0:500);
+      const was=+getComputedStyle(b).getPropertyValue('--o')||0; b.classList.add('full');
+      setTimeout(()=>{try{pd.showModal()}catch(_){pd.setAttribute('open','')}},was>.9?0:650);
     }));
     $('pd-x').addEventListener('click',()=>pd.close());
     pd.addEventListener('click',e=>{if(e.target===pd)pd.close()});
@@ -195,5 +201,56 @@ if(h18){
     try{const r=await fetch(u,{cache:'no-store'});if(r.ok){const d=await r.json();if(d.xau&&d.xau.eur){const v=d.xau.eur/31.1034768*.75;h18.textContent=v.toLocaleString('it-IT',{style:'currency',currency:'EUR'});
       document.getElementById('h-meta').textContent='Quotazione di mercato del metallo aggiornata al '+new Date(d.date+'T12:00:00').toLocaleDateString('it-IT',{day:'numeric',month:'long'})+'. Valore indicativo, non è un\'offerta.';return}}}catch(_){}}
     h18.closest('h2').innerHTML='Vendi il tuo oro<br>con <em>trasparenza</em>';document.getElementById('h-meta').textContent='Valutiamo oro e argento in entrambe le sedi.';})();
+}
+
+/* ---------- cartellini che dondolano ---------- */
+{let ly=scrollY,t=0;addEventListener('scroll',()=>{const v=scrollY-ly;ly=scrollY;root.style.setProperty('--sw',Math.max(-18,Math.min(18,-v*.9))+'deg');clearTimeout(t);t=setTimeout(()=>root.style.setProperty('--sw','0deg'),120)},{passive:true})}
+
+/* ---------- aperto / chiuso in tempo reale ---------- */
+const HRS={chiavari:{n:'Chiavari',d:[2,3,4,5,6],h:[[600,780],[960,1140]]},sestri:{n:'Sestri Levante',d:[2,3,4,5,6],h:[[570,1140]]}};
+const GG=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
+const romeNow=()=>{const p=new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Rome',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date());
+  const g=k=>(p.find(x=>x.type===k)||{}).value;return {d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')),m:(+g('hour'))%24*60+(+g('minute'))}};
+const hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const status=k=>{const s=HRS[k],n=romeNow();
+  if(s.d.includes(n.d)){for(const[a,b]of s.h){if(n.m>=a&&n.m<b)return{open:true,txt:'Aperto ora · chiude alle '+hm(b)};if(n.m<a)return{open:false,txt:'Chiuso · riapre alle '+hm(a)}}}
+  for(let i=1;i<=7;i++){const d=(n.d+i)%7;if(s.d.includes(d))return{open:false,txt:'Chiuso · riapre '+(i===1?'domani':GG[d])+' alle '+hm(s.h[0][0]),day:d}}};
+const paint=()=>{
+  document.querySelectorAll('.st[data-shop]').forEach(el=>{const s=status(el.dataset.shop);el.textContent=s.txt;el.classList.toggle('on',s.open)});
+  const hero=document.querySelector('.hero');
+  if(hero){const a=status('chiavari'),b=status('sestri'),n=romeNow();const night=!a.open&&!b.open&&(n.m>=1140||n.m<480||!HRS.sestri.d.includes(n.d));
+    root.classList.toggle('notte',night);
+    if(night){const m=document.getElementById('night-msg');if(m)m.textContent='Vetrina notturna · '+b.txt.replace('Chiuso · ','')+' a Sestri'}}
+};
+paint(); setInterval(paint,60000);
+
+/* ---------- guida: come riconoscere l'oro ---------- */
+const gd=document.querySelector('.gd');
+if(gd){const go2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){gd.querySelectorAll('.gs').forEach(x=>x.classList.toggle('on',x===e.target));gd.dataset.on=e.target.dataset.g}}),{rootMargin:'-45% 0px -45% 0px'});
+  gd.querySelectorAll('.gs').forEach(x=>go2.observe(x)); gd.querySelector('.gs').classList.add('on'); gd.dataset.on='1';}
+
+/* ---------- crea il tuo gioiello ---------- */
+const cfg=document.getElementById('cfg');
+if(cfg){
+  const pv=document.getElementById('pv'),sum=document.getElementById('psum'),eng=document.getElementById('eng'),send=document.getElementById('cfg-send');
+  const MN={jg:'oro giallo',jw:'oro bianco',jr:'oro rosa',js:'argento'},SN={none:'senza pietra',jd:'con punto luce',jp:'con perla',jc:'con corallo',ja:'con ametista',je:'con smeraldo'},TN={ring:'Anello',pend:'Ciondolo',bangle:'Bracciale',drops:'Orecchini'};
+  const hl=(x,y,r)=>`<circle cx="${x-r*.35}" cy="${y-r*.38}" r="${r*.22}" fill="#fff" opacity=".85"/>`;
+  const stone=(s,x,y,r)=>s==='none'?'':(s==='jd'||s==='jp'||s==='jc')?`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${s==='jc'?'jc':s})"/>${hl(x,y,r)}`:`<path d="M${x} ${y-r*1.2} L${x+r} ${y} L${x} ${y+r*1.2} L${x-r} ${y}Z" fill="url(#${s})"/><path d="M${x-r} ${y} L${x+r} ${y}" stroke="#fff" stroke-opacity=".35"/>`;
+  const draw=(t,m,s)=>{
+    if(t==='ring')return `<ellipse cx="100" cy="122" rx="52" ry="50" fill="none" stroke="url(#${m})" stroke-width="9"/><ellipse cx="98" cy="120" rx="52" ry="50" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.2"/>`+(s==='none'?'':`<path d="M86 78 L100 64 L114 78" fill="none" stroke="url(#${m})" stroke-width="5" stroke-linejoin="round"/>`+stone(s,100,s==='jd'?64:56,s==='jd'?11:18));
+    if(t==='pend')return `<path d="M30 6 C40 60 70 108 100 118" fill="none" stroke="url(#${m})" stroke-width="1.6" stroke-dasharray="3 1.4"/><path d="M170 6 C160 60 130 108 100 118" fill="none" stroke="url(#${m})" stroke-width="1.6" stroke-dasharray="3 1.4"/><circle cx="100" cy="124" r="5" fill="none" stroke="url(#${m})" stroke-width="2"/>`+(s==='none'?`<circle cx="100" cy="150" r="22" fill="url(#${m})"/><circle cx="100" cy="150" r="16" fill="none" stroke="#fff" stroke-opacity=".3"/>`:`<circle cx="100" cy="150" r="24" fill="url(#${m})"/>`+stone(s,100,150,15));
+    if(t==='bangle')return `<ellipse cx="100" cy="104" rx="72" ry="46" fill="none" stroke="url(#${m})" stroke-width="14"/><ellipse cx="100" cy="104" rx="72" ry="46" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="60 400" stroke-dashoffset="-20"/>`+(s==='none'?'':stone(s,100,58,11));
+    return [64,136].map(cx=>`<circle cx="${cx}" cy="40" r="6" fill="url(#${m})"/><path d="M${cx} 46 L${cx} 66" stroke="url(#${m})" stroke-width="2"/>`+(s==='none'?`<circle cx="${cx}" cy="96" r="26" fill="none" stroke="url(#${m})" stroke-width="5"/>`:`<circle cx="${cx}" cy="92" r="20" fill="url(#${m})"/>`+stone(s,cx,92,13))).join('');
+  };
+  const val=n=>cfg.querySelector(`input[name=${n}]:checked`).value;
+  const upd=()=>{const t=val('t'),m=val('m'),s=val('s'),e=eng.value.trim();
+    pv.innerHTML=`<svg viewBox="0 0 200 200" aria-hidden="true">${draw(t,m,s)}</svg>`+(e?`<div class="eng"></div>`:'');
+    if(e)pv.querySelector('.eng').textContent='« '+e+' »';
+    const txt=`${TN[t]} in ${MN[m]}, ${SN[s]}`+(e?`, con incisione “${e}”`:'');
+    sum.textContent=txt; pv.setAttribute('aria-label','Anteprima: '+txt);
+    const num=(window.WA_NUMBERS||[])[0];
+    if(num){send.textContent='Invia l\'idea su WhatsApp';send.href='https://wa.me/'+num.n+'?text='+encodeURIComponent('Buongiorno, vorrei creare un gioiello: '+txt+'.')}
+  };
+  cfg.addEventListener('change',upd); eng.addEventListener('input',upd); upd();
 }
 }
