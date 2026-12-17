@@ -134,73 +134,70 @@ if(calc){
   });
 }
 
-/* ---------- scatoline: il coperchio segue lo scorrimento ---------- */
-const boxes=[...document.querySelectorAll('.box')];
-if(boxes.length){
-  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-  let sraf=0;
-  const scrub=()=>{sraf=0;const vh=innerHeight;
-    boxes.forEach(b=>{if(b.hidden||b.classList.contains('open'))return;
-      const r=b.getBoundingClientRect(); if(r.bottom<-200||r.top>vh+200)return;
-      const col=Math.round(r.left/Math.max(1,r.width))%4;
-      let p=(vh*.98-r.top)/(vh*.98-vh*.42)-col*.07; p=Math.max(0,Math.min(1,p));
-      b.style.setProperty('--o',ease(p).toFixed(3));
-      if(p>=.99&&!b.classList.contains('full'))b.classList.add('full'); else if(p<.6)b.classList.remove('full');
-    })};
-  if(reduce) boxes.forEach(b=>b.classList.add('open'));
-  else{addEventListener('scroll',()=>{if(!sraf)sraf=requestAnimationFrame(scrub)},{passive:true});addEventListener('resize',scrub);scrub();}
-  const chips=document.getElementById('chips'), intro=document.getElementById('cintro'), cnt=document.getElementById('count');
-  const setCount=()=>{if(cnt){const n=boxes.filter(b=>!b.hidden).length;cnt.textContent=n+(n===1?' gioiello':' gioielli')}};
-  if(chips){
-    const cols=JSON.parse(chips.dataset.cols||'{}');
-    const apply=c=>{
-      chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));
-      boxes.forEach(b=>{const show=!c||b.dataset.c===c;b.hidden=!show;b.classList.remove('full');if(!reduce)b.classList.remove('open')});requestAnimationFrame(()=>window.dispatchEvent(new Event('scroll')));
-      intro.querySelector('h2').textContent=c?cols[c][0]:'Tutte le scatoline';
-      intro.querySelector('p').textContent=c?cols[c][1]:'Scorri e lasciale aprire. Tocca una scatolina per vedere il gioiello da vicino.';
-      setCount(); try{history.replaceState(null,'',c?'#'+c:location.pathname)}catch(_){}
-    };
-    chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)apply(b.dataset.c)});
-    const h=location.hash.slice(1); if(h&&cols[h]) apply(h); else setCount();
-  }
-  const pd=document.getElementById('pd');
-  if(pd){
-    const $=id=>document.getElementById(id);
-    boxes.forEach(b=>b.querySelector('.bx').addEventListener('click',()=>{
-      b.classList.add('open');
-      $('pd-t').textContent=b.querySelector('h3').textContent;
-      $('pd-c').textContent=b.querySelector('.c').textContent;
-      $('pd-d').textContent=b.dataset.d||'';
-      $('pd-p').textContent=b.dataset.p?(+b.dataset.p).toLocaleString('it-IT',{style:'currency',currency:'EUR'}):'Prezzo e disponibilità in bottega';
-      $('pd-v').innerHTML=b.querySelector('.cushion').innerHTML;
-      const wa=$('pd-wa'); const num=(window.WA_NUMBERS||[])[0];
-      if(num){wa.hidden=false;wa.href='https://wa.me/'+num.n+'?text='+encodeURIComponent('Buongiorno, vorrei informazioni su: '+b.querySelector('h3').textContent)}
-      const was=+getComputedStyle(b).getPropertyValue('--o')||0; b.classList.add('full');
-      setTimeout(()=>{try{pd.showModal()}catch(_){pd.setAttribute('open','')}},was>.9?0:650);
-    }));
-    $('pd-x').addEventListener('click',()=>pd.close());
-    pd.addEventListener('click',e=>{if(e.target===pd)pd.close()});
-  }
+/* ---------- palco: una scatola alla volta, guidata dallo scorrimento ---------- */
+const pd=document.getElementById('pd');
+const openPD=it=>{if(!pd)return;const $=id=>document.getElementById(id);
+  $('pd-t').textContent=it.n;$('pd-c').textContent=it.c;$('pd-d').textContent=it.d||'';
+  $('pd-p').textContent=it.t==='In bottega'?'Prezzo e disponibilità in bottega':(it.t==='Usato'?'Usato selezionato · prezzo in bottega':it.t);
+  $('pd-v').innerHTML=it.s;
+  const wa=$('pd-wa'),num=(window.WA_NUMBERS||[])[0];
+  if(num){wa.hidden=false;wa.href='https://wa.me/'+num.n+'?text='+encodeURIComponent('Buongiorno, vorrei informazioni su: '+it.n)}
+  try{pd.showModal()}catch(_){pd.setAttribute('open','')}};
+if(pd){document.getElementById('pd-x').addEventListener('click',()=>pd.close());pd.addEventListener('click',e=>{if(e.target===pd)pd.close()})}
+const ALL=(()=>{try{return JSON.parse(document.getElementById('allp').textContent)}catch(_){return[]}})();
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2, seg=(t,a,b)=>clamp((t-a)/(b-a));
+const palchi=[...document.querySelectorAll('.palco')].map(sec=>{
+  const P={sec,pin:sec.querySelector('.pin'),cube:sec.querySelector('.cube'),jw:sec.querySelector('.jw'),sp:sec.querySelector('.spark'),info:sec.querySelector('.pinfo'),dots:sec.querySelector('.pdots'),idx:-1,sparked:-1};
+  P.items=JSON.parse(sec.querySelector('.pdata').textContent);
+  P.set=items=>{P.items=items;P.idx=-1;sec.style.setProperty('--ph',(items.length*115+70)+'vh');P.dots.innerHTML=items.map(()=>'<i></i>').join('')};
+  P.set(P.items);
+  const more=sec.querySelector('button.pmore'); if(more) more.addEventListener('click',()=>{const it=P.items[Math.max(0,P.idx)];if(it)openPD(it)});
+  return P;});
+const hh=()=>{const t=document.getElementById('top');return t?t.offsetHeight:96};
+const drive=P=>{
+  const {sec,items}=P,n=items.length; if(!n)return;
+  const H=hh(); sec.style.setProperty('--hh',H+'px');
+  const r=sec.getBoundingClientRect(), range=sec.offsetHeight-P.pin.offsetHeight;
+  const p=clamp((H-r.top)/Math.max(1,range));
+  let idx=Math.min(n-1,Math.floor(p*n)), t=p*n-idx; if(p>=1){idx=n-1;t=1}
+  if(idx!==P.idx){P.idx=idx;const it=items[idx];P.jw.innerHTML=it.s;
+    P.info.querySelector('.pc').textContent=it.c;P.info.querySelector('.pn').textContent=it.n;P.info.querySelector('.pdx').textContent=it.d;P.info.querySelector('.ptag span').textContent=it.t;
+    [...P.dots.children].forEach((d,i)=>d.classList.toggle('on',i===idx));}
+  const first=idx===0,last=idx===n-1,sw=P.pin.querySelector('.pstage').offsetWidth;
+  const en=first?1:eio(seg(t,0,.16)), ex=last?0:eio(seg(t,.9,1));
+  const op=eio(seg(t,.16,.46))*(1-(last?0:eio(seg(t,.78,.9))));
+  const bx=(1-en)*sw*1.15-ex*sw*1.15, ry=-24-(1-en)*40+ex*34;
+  const s=P.cube.style; s.setProperty('--bx',bx.toFixed(1)+'px');s.setProperty('--ry',ry.toFixed(2)+'deg');s.setProperty('--la',(op*104).toFixed(2)+'deg');
+  const bo=Math.min(en,1-ex); P.sec.style.setProperty('--bo',bo.toFixed(3)); P.sec.style.setProperty('--bx',bx.toFixed(1)+'px');
+  const jo=clamp((op-.45)/.45); P.jw.style.setProperty('--jo',jo.toFixed(3));P.jw.style.setProperty('--jy',((1-jo)*34).toFixed(1)+'px');P.jw.style.setProperty('--js',(.82+.18*jo).toFixed(3));
+  if(jo>.98&&P.sparked!==idx){P.sparked=idx;P.sp.classList.remove('on');void P.sp.offsetWidth;P.sp.classList.add('on')} else if(jo<.5&&P.sparked===idx)P.sparked=-1;
+  const io=first&&t<.2?seg(t,.12,.2)*0+eio(seg(t,.38,.5)):eio(seg(t,.38,.5))*(last?1:1-eio(seg(t,.76,.84)));
+  P.info.style.setProperty('--io',io.toFixed(3));
+  P.sec.style.setProperty('--hint',p<.015?1:0);
+};
+if(palchi.length){
+  let pr=0;const all=()=>{pr=0;palchi.forEach(drive)};
+  if(reduce){palchi.forEach(P=>{P.sec.style.setProperty('--ph','auto');const go3=()=>{const it=P.items[0];P.idx=0;P.jw.innerHTML=it.s;P.cube.style.setProperty('--la','104deg');P.jw.style.setProperty('--jo',1);P.jw.style.setProperty('--jy','0px');P.jw.style.setProperty('--js',1);P.info.style.setProperty('--io',1);P.info.querySelector('.pc').textContent=it.c;P.info.querySelector('.pn').textContent=it.n;P.info.querySelector('.pdx').textContent=it.d;P.info.querySelector('.ptag span').textContent=it.t};go3()})}
+  else{addEventListener('scroll',()=>{if(!pr)pr=requestAnimationFrame(all)},{passive:true});addEventListener('resize',all);all();}
 }
-
-/* ---------- WhatsApp ---------- */
-const WAN=(window.WA_NUMBERS||[]).filter(x=>x&&/^\d{8,15}$/.test(x.n));
-if(WAN.length){
-  const w=document.createElement('div'); w.className='wa';
-  const ico='<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.3c.2.2 2.2 3.4 5.4 4.7 2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.1-1.5s.3-1.4.2-1.5-.3-.2-.6-.4Z"/></svg>';
-  const msg=encodeURIComponent('Buongiorno, vi scrivo dal sito de L\'isola Preziosa.');
-  if(WAN.length===1){w.innerHTML=`<button type="button" aria-label="Scrivici su WhatsApp">${ico}</button>`;w.querySelector('button').onclick=()=>location.href=`https://wa.me/${WAN[0].n}?text=${msg}`}
-  else{w.innerHTML=`<div class="opts" id="wa-o">${WAN.map(x=>`<a href="https://wa.me/${x.n}?text=${msg}">WhatsApp ${x.s}</a>`).join('')}</div><button type="button" aria-expanded="false" aria-controls="wa-o" aria-label="Scrivici su WhatsApp">${ico}</button>`;
-    const b=w.querySelector('button');b.onclick=()=>{const o=w.classList.toggle('open');b.setAttribute('aria-expanded',o)}}
-  document.body.appendChild(w);
-}
-/* ---------- home: quotazione 18 kt ---------- */
-const h18=document.getElementById('h-au18');
-if(h18){
-  (async()=>{for(const u of['https://latest.currency-api.pages.dev/v1/currencies/xau.min.json','https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/xau.min.json']){
-    try{const r=await fetch(u,{cache:'no-store'});if(r.ok){const d=await r.json();if(d.xau&&d.xau.eur){const v=d.xau.eur/31.1034768*.75;h18.textContent=v.toLocaleString('it-IT',{style:'currency',currency:'EUR'});
-      document.getElementById('h-meta').textContent='Quotazione di mercato del metallo aggiornata al '+new Date(d.date+'T12:00:00').toLocaleDateString('it-IT',{day:'numeric',month:'long'})+'. Valore indicativo, non è un\'offerta.';return}}}catch(_){}}
-    h18.closest('h2').innerHTML='Vendi il tuo oro<br>con <em>trasparenza</em>';document.getElementById('h-meta').textContent='Valutiamo oro e argento in entrambe le sedi.';})();
+/* ---------- elenco: filtri e scheda ---------- */
+const cards=[...document.querySelectorAll('.card')];
+cards.forEach(c=>c.querySelector('.cbtn').addEventListener('click',()=>{const it=ALL.find(x=>x.id===c.dataset.id);if(it)openPD(it)}));
+const chips=document.getElementById('chips');
+if(chips){
+  const cols=JSON.parse(chips.dataset.cols||'{}'), intro=document.getElementById('cintro'), cnt=document.getElementById('count'), P=palchi[0];
+  const FEAT=P?P.items.slice():[];
+  const apply=c=>{
+    chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));
+    cards.forEach(x=>x.hidden=!!c&&x.dataset.c!==c);
+    if(P){P.set(c?ALL.filter(x=>x.k===c).slice(0,6):FEAT);const y=P.sec.getBoundingClientRect().top+scrollY-hh();if(scrollY>y)scrollTo({top:y,behavior:'auto'});drive(P)}
+    intro.querySelector('h2').textContent=c?cols[c][0]:'Tutti i gioielli';
+    intro.querySelector('p').textContent=c?cols[c][1]:'Tocca un gioiello per guardarlo da vicino.';
+    const k=cards.filter(x=>!x.hidden).length; if(cnt)cnt.textContent=k+(k===1?' gioiello':' gioielli');
+    try{history.replaceState(null,'',c?'#'+c:location.pathname)}catch(_){}
+  };
+  chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)apply(b.dataset.c)});
+  const h=location.hash.slice(1); apply(h&&cols[h]?h:'');
 }
 
 /* ---------- cartellini che dondolano ---------- */
