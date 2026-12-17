@@ -105,6 +105,6 @@
 const setM=o=>{b.setAttribute('aria-expanded',o);h.classList.toggle('open',o);document.body.style.overflow=o?'hidden':'';if(o){m.hidden=false;requestAnimationFrame(()=>m.classList.add('show'))}else{m.classList.remove('show');setTimeout(()=>{if(!h.classList.contains('open'))m.hidden=true},450)}};
 b.addEventListener('click',()=>setM(b.getAttribute('aria-expanded')!=='true'));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&h.classList.contains('open')){setM(false);b.focus()}});
-m.addEventListener('click',e=>{if(e.target.closest('a'))setM(false)});document.getElementById('yr').textContent=new Date().getFullYear();}</script><script src="config.js?v=9"></script><script src="fx.js?v=14"></script>
+m.addEventListener('click',e=>{if(e.target.closest('a'))setM(false)});document.getElementById('yr').textContent=new Date().getFullYear();}</script><script src="config.js?v=9"></script><script src="fx.js?v=18"></script>
 </body>
 </html>
