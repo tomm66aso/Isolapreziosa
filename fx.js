@@ -147,38 +147,73 @@ if(pd){document.getElementById('pd-x').addEventListener('click',()=>pd.close());
 const ALL=(()=>{try{return JSON.parse(document.getElementById('allp').textContent)}catch(_){return[]}})();
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2, seg=(t,a,b)=>clamp((t-a)/(b-a));
 const palchi=[...document.querySelectorAll('.palco')].map(sec=>{
-  const P={sec,pin:sec.querySelector('.pin'),cube:sec.querySelector('.cube'),jw:sec.querySelector('.jw'),sp:sec.querySelector('.spark'),info:sec.querySelector('.pinfo'),dots:sec.querySelector('.pdots'),idx:-1,sparked:-1};
+  const P={sec,pin:sec.querySelector('.pin'),cube:sec.querySelector('.cube'),jw:sec.querySelector('.jw'),sp:sec.querySelector('.spark'),info:sec.querySelector('.pinfo'),dots:sec.querySelector('.pdots'),prev:sec.querySelector('.pprev'),next:sec.querySelector('.pnext'),idx:-1,sparked:-1,tx:0,ty:0};
   P.items=JSON.parse(sec.querySelector('.pdata').textContent);
-  P.set=items=>{P.items=items;P.idx=-1;sec.style.setProperty('--ph',(items.length*115+70)+'vh');P.dots.innerHTML=items.map(()=>'<i></i>').join('')};
+  P.set=items=>{P.items=items;P.idx=-1;sec.style.setProperty('--ph',(items.length*135+60)+'vh');
+    P.dots.innerHTML=items.map((it,i)=>`<button type="button" aria-label="Vai a ${it.n.replace(/"/g,'')}"></button>`).join('');
+    [...P.dots.children].forEach((d,i)=>d.addEventListener('click',()=>goTo(P,i,OPEN)))};
   P.set(P.items);
   const more=sec.querySelector('button.pmore'); if(more) more.addEventListener('click',()=>{const it=P.items[Math.max(0,P.idx)];if(it)openPD(it)});
+  P.prev.addEventListener('click',()=>goTo(P,Math.max(0,P.idx-(P.t<OPEN-.05?1:(P.t>OPEN+.05?0:1))),OPEN));
+  P.next.addEventListener('click',()=>goTo(P,Math.min(P.items.length-1,P.idx+(P.t<OPEN-.05?0:1)),OPEN));
+  if(matchMedia('(hover:hover)').matches&&!reduce){P.pin.addEventListener('pointermove',e=>{const r=P.pin.getBoundingClientRect();P.tx=((e.clientY-r.top)/r.height-.5)*-5;P.ty=((e.clientX-r.left)/r.width-.5)*10;req()});P.pin.addEventListener('pointerleave',()=>{P.tx=P.ty=0;req()})}
   return P;});
+/* fasi di ogni gioiello (t da 0 a 1) */
+const CLOSED=.13, OPEN=.66;
 const hh=()=>{const t=document.getElementById('top');return t?t.offsetHeight:96};
+const geo=P=>{const H=hh(),r=P.sec.getBoundingClientRect(),range=P.sec.offsetHeight-P.pin.offsetHeight;return{H,range,start:r.top+scrollY-H}};
+const goTo=(P,i,t)=>{const g=geo(P),n=P.items.length;const y=g.start+g.range*Math.min(1,(i+t)/n);scrollTo({top:y,behavior:reduce?'auto':'smooth'})};
+const back=x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
 const drive=P=>{
   const {sec,items}=P,n=items.length; if(!n)return;
-  const H=hh(); sec.style.setProperty('--hh',H+'px');
-  const r=sec.getBoundingClientRect(), range=sec.offsetHeight-P.pin.offsetHeight;
-  const p=clamp((H-r.top)/Math.max(1,range));
+  const g=geo(P); sec.style.setProperty('--hh',g.H+'px');
+  const p=clamp((scrollY-g.start)/Math.max(1,g.range));
   let idx=Math.min(n-1,Math.floor(p*n)), t=p*n-idx; if(p>=1){idx=n-1;t=1}
+  P.p=p;P.t=t;
   if(idx!==P.idx){P.idx=idx;const it=items[idx];P.jw.innerHTML=it.s;
     P.info.querySelector('.pc').textContent=it.c;P.info.querySelector('.pn').textContent=it.n;P.info.querySelector('.pdx').textContent=it.d;P.info.querySelector('.ptag span').textContent=it.t;
-    [...P.dots.children].forEach((d,i)=>d.classList.toggle('on',i===idx));}
+    [...P.dots.children].forEach((d,i)=>d.classList.toggle('on',i===idx));P.prev.disabled=idx===0;P.next.disabled=idx===n-1;}
   const first=idx===0,last=idx===n-1,sw=P.pin.querySelector('.pstage').offsetWidth;
-  const en=first?1:eio(seg(t,0,.16)), ex=last?0:eio(seg(t,.9,1));
-  const op=eio(seg(t,.16,.46))*(1-(last?0:eio(seg(t,.78,.9))));
-  const bx=(1-en)*sw*1.15-ex*sw*1.15, ry=-24-(1-en)*40+ex*34;
-  const s=P.cube.style; s.setProperty('--bx',bx.toFixed(1)+'px');s.setProperty('--ry',ry.toFixed(2)+'deg');s.setProperty('--la',(op*104).toFixed(2)+'deg');
-  const bo=Math.min(en,1-ex); P.sec.style.setProperty('--bo',bo.toFixed(3)); P.sec.style.setProperty('--bx',bx.toFixed(1)+'px');
-  const jo=clamp((op-.45)/.45); P.jw.style.setProperty('--jo',jo.toFixed(3));P.jw.style.setProperty('--jy',((1-jo)*34).toFixed(1)+'px');P.jw.style.setProperty('--js',(.82+.18*jo).toFixed(3));
+  const en=first?1:eio(seg(t,0,.12)), ex=last?0:eio(seg(t,.91,1));
+  const rib=1-eio(seg(t,.13,.24));                       // il nastro scivola via
+  const bow=1-eio(seg(t,.13,.2));                        // il fiocco si scioglie
+  const ck=seg(t,.24,.27)-seg(t,.86,.88);                // clic del gancetto
+  const opn=seg(t,.27,.5), cls=last?0:eio(seg(t,.82,.9));
+  const lid=opn<1?back(eio(opn)):1; const la=Math.max(0,lid*104*(1-cls)+(cls>0&&cls<1?Math.sin(cls*Math.PI)*-3:0));
+  const o=(opn)*(1-cls);
+  const orbit=-30+eio(seg(t,.12,.9))*16;                 // la scatola gira piano
+  const bx=(1-en)*sw*1.15-ex*sw*1.15, ry=orbit-(1-en)*38+ex*34+P.ty;
+  const s=P.cube.style; s.setProperty('--bx',bx.toFixed(1)+'px');s.setProperty('--ry',ry.toFixed(2)+'deg');s.setProperty('--tx',P.tx.toFixed(2)+'deg');s.setProperty('--la',la.toFixed(2)+'deg');
+  s.setProperty('--rb',rib.toFixed(3));s.setProperty('--bw',bow.toFixed(3));s.setProperty('--ck',ck.toFixed(3));s.setProperty('--sh',((ry+24)*1.6).toFixed(1)+'%');
+  P.sec.style.setProperty('--bx',bx.toFixed(1)+'px');
+  const jo=clamp((o-.55)/.4); P.jw.style.setProperty('--jo',jo.toFixed(3));P.jw.style.setProperty('--jy',((1-jo)*34).toFixed(1)+'px');P.jw.style.setProperty('--js',(.82+.18*jo).toFixed(3));
+  P.sec.style.setProperty('--lo',clamp((o-.3)/.6).toFixed(3));
   if(jo>.98&&P.sparked!==idx){P.sparked=idx;P.sp.classList.remove('on');void P.sp.offsetWidth;P.sp.classList.add('on')} else if(jo<.5&&P.sparked===idx)P.sparked=-1;
-  const io=first&&t<.2?seg(t,.12,.2)*0+eio(seg(t,.38,.5)):eio(seg(t,.38,.5))*(last?1:1-eio(seg(t,.76,.84)));
+  const io=eio(seg(t,.46,.56))*(last?1:1-eio(seg(t,.8,.86)));
   P.info.style.setProperty('--io',io.toFixed(3));
-  P.sec.style.setProperty('--hint',p<.015?1:0);
+  P.sec.style.setProperty('--hint',p<.01?1:0);
+};
+let pr=0;const all=()=>{pr=0;palchi.forEach(drive)};const req=()=>{if(!pr)pr=requestAnimationFrame(all)};
+/* niente scatole a metà: quando ti fermi, finisce il movimento */
+let pY=scrollY,dir=1,snapT=0,snapping=false;
+const snap=()=>{if(snapping||reduce)return;
+  for(const P of palchi){const g=geo(P),n=P.items.length;const p=(scrollY-g.start)/Math.max(1,g.range);if(p<=0||p>=1)continue;
+    const idx=Math.min(n-1,Math.floor(p*n)),t=p*n-idx;
+    const rests=[];for(let i=0;i<n;i++){rests.push((i+(i===0?0:CLOSED))/n,(i+OPEN)/n)}rests.push(1);
+    let target=null;
+    if(dir>0)target=rests.find(r=>r>=p-.002); else target=[...rests].reverse().find(r=>r<=p+.002);
+    if(target==null)continue;
+    const y=g.start+g.range*target; if(Math.abs(y-scrollY)<8)continue;
+    if(Math.abs(target-p)*n>.45)continue;
+    snapping=true;scrollTo({top:y,behavior:'smooth'});setTimeout(()=>snapping=false,700);break;}
 };
 if(palchi.length){
-  let pr=0;const all=()=>{pr=0;palchi.forEach(drive)};
-  if(reduce){palchi.forEach(P=>{P.sec.style.setProperty('--ph','auto');const go3=()=>{const it=P.items[0];P.idx=0;P.jw.innerHTML=it.s;P.cube.style.setProperty('--la','104deg');P.jw.style.setProperty('--jo',1);P.jw.style.setProperty('--jy','0px');P.jw.style.setProperty('--js',1);P.info.style.setProperty('--io',1);P.info.querySelector('.pc').textContent=it.c;P.info.querySelector('.pn').textContent=it.n;P.info.querySelector('.pdx').textContent=it.d;P.info.querySelector('.ptag span').textContent=it.t};go3()})}
-  else{addEventListener('scroll',()=>{if(!pr)pr=requestAnimationFrame(all)},{passive:true});addEventListener('resize',all);all();}
+  if(reduce){palchi.forEach(P=>{P.sec.style.setProperty('--ph','auto');const it=P.items[0];P.idx=0;P.jw.innerHTML=it.s;const s=P.cube.style;s.setProperty('--la','104deg');s.setProperty('--rb',0);s.setProperty('--bw',0);P.jw.style.setProperty('--jo',1);P.jw.style.setProperty('--jy','0px');P.jw.style.setProperty('--js',1);P.info.style.setProperty('--io',1);P.sec.style.setProperty('--lo',1);P.info.querySelector('.pc').textContent=it.c;P.info.querySelector('.pn').textContent=it.n;P.info.querySelector('.pdx').textContent=it.d;P.info.querySelector('.ptag span').textContent=it.t;P.pin.querySelector('.pnav').hidden=true})}
+  else{
+    addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-pY)>1)dir=y>pY?1:-1;pY=y;req();clearTimeout(snapT);snapT=setTimeout(snap,200)},{passive:true});
+    if('onscrollend' in window)addEventListener('scrollend',()=>{clearTimeout(snapT);snapT=setTimeout(snap,60)});
+    addEventListener('resize',req);all();
+  }
 }
 /* ---------- elenco: filtri e scheda ---------- */
 const cards=[...document.querySelectorAll('.card')];
