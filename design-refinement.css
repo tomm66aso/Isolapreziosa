@@ -278,3 +278,30 @@ dialog.pd::backdrop{background:rgba(7,14,10,.78);backdrop-filter:blur(10px)}
 @media(prefers-reduced-motion:reduce){
   .card .tile,.card .tile::after,.card .tile svg{transition:none!important}
 }
+
+
+/* PRODUCT DETAIL SYSTEM 03 — structured, future-catalogue-ready presentation */
+.pd .tx{gap:0}
+.pd .pd-kicker{margin:0 0 15px;font:400 9px/1.4 Jost,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#9B7C45}
+.pd .tx .rule{margin:0 0 8px}
+.pd #pd-t{margin:0 0 14px}
+.pd #pd-d{margin:0 0 24px!important;font-size:15px;line-height:1.75}
+.pd-facts{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid #D8CEBC;margin:0 0 18px}
+.pd-fact{display:flex;flex-direction:column;gap:5px;padding:13px 12px 13px 0}
+.pd-fact+ .pd-fact{padding-left:16px;border-left:1px solid #D8CEBC}
+.pd-fact span{font:400 9px/1.3 Jost,system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#8B8477}
+.pd-fact strong{font:500 17px/1.2 "Cormorant Garamond",serif;color:#20382B}
+.pd-availability{display:flex;align-items:center;gap:9px;margin:0 0 8px}
+.pd-availability-dot{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#A88950;box-shadow:0 0 0 4px rgba(168,137,80,.12)}
+.pd-availability p{margin:0;font:500 14px/1.4 "Cormorant Garamond",serif;color:#263B2E}
+.pd-note{max-width:32em;margin:0;color:#81796C;font-size:11px;line-height:1.65}
+.pd .ask{margin-top:22px}
+.pd .tag{margin-top:14px}
+.pd .vis{isolation:isolate}
+.pd .vis .pd-art-note{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font:italic 18px/1 "Cormorant Garamond",serif;letter-spacing:.08em;color:rgba(245,240,230,.58);white-space:nowrap;pointer-events:none}
+@media(max-width:700px){
+ .pd #pd-d{margin-bottom:18px!important}
+ .pd-fact{padding-block:11px}
+ .pd .ask{margin-top:18px}
+ .pd .vis .pd-art-note{bottom:15px;font-size:16px}
+}
