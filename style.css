@@ -235,3 +235,23 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 .night span{font-size:14px;letter-spacing:.04em;color:color-mix(in srgb,var(--on) 75%,transparent);border:1px solid rgba(233,210,154,.35);padding:8px 16px;border-radius:999px}
 
 @media(max-width:560px){.box .tag span{font-size:12px;padding:4px 7px 4px 13px}.box .tag{margin-top:58%;right:-4%}}
+
+/* ---------- v2: più sobria, alla maniera delle grandi maison ---------- */
+h1,h2{font-weight:300;letter-spacing:-.01em}
+em{color:inherit}
+.rule{font-family:Jost,system-ui,sans-serif!important;font-style:normal!important;font-size:11.5px!important;font-weight:400;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)!important;animation:none!important;background:none!important;-webkit-text-fill-color:currentColor!important;gap:14px}
+.rule::before{width:28px}
+.shine{animation:none!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+.btn{font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:400;padding:0 30px}
+.lead{font-weight:300}
+.velvet .rule{color:#d8b977!important}
+.top .sp{justify-self:start;display:flex;align-items:center}
+.tl{font-size:11px;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;color:var(--soft);transition:color .3s}
+.tl:hover{color:var(--gold)}
+.dnav{display:none}
+@media(min-width:1000px){
+.dnav{display:flex;justify-content:center;flex-wrap:wrap;gap:6px clamp(18px,2.4vw,38px);padding:0 20px 14px;margin-top:-8px}
+.dnav a{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;color:var(--ink);padding:6px 0 5px;border-bottom:1px solid transparent;transition:border-color .3s,color .3s}
+.dnav a:hover,.dnav a:focus-visible,.dnav a[aria-current]{border-color:var(--gold);color:var(--gold)}
+.mbtn{visibility:hidden}}
+@media(max-width:999px){.tl{display:none}}

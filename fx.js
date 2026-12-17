@@ -220,6 +220,26 @@ if(palchi.length){
     addEventListener('resize',req);all();
   }
 }
+/* ---------- WhatsApp ---------- */
+const WAN=(window.WA_NUMBERS||[]).filter(x=>x&&/^\d{8,15}$/.test(x.n));
+if(WAN.length){
+  const w=document.createElement('div'); w.className='wa';
+  const ico='<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.3c.2.2 2.2 3.4 5.4 4.7 2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.1-1.5s.3-1.4.2-1.5-.3-.2-.6-.4Z"/></svg>';
+  const msg=encodeURIComponent('Buongiorno, vi scrivo dal sito de L\'isola Preziosa.');
+  if(WAN.length===1){w.innerHTML=`<button type="button" aria-label="Scrivici su WhatsApp">${ico}</button>`;w.querySelector('button').onclick=()=>location.href=`https://wa.me/${WAN[0].n}?text=${msg}`}
+  else{w.innerHTML=`<div class="opts" id="wa-o">${WAN.map(x=>`<a href="https://wa.me/${x.n}?text=${msg}">WhatsApp ${x.s}</a>`).join('')}</div><button type="button" aria-expanded="false" aria-controls="wa-o" aria-label="Scrivici su WhatsApp">${ico}</button>`;
+    const b=w.querySelector('button');b.onclick=()=>{const o=w.classList.toggle('open');b.setAttribute('aria-expanded',o)}}
+  document.body.appendChild(w);
+}
+/* ---------- home: quotazione 18 kt ---------- */
+const h18=document.getElementById('h-au18');
+if(h18){
+  (async()=>{for(const u of['https://latest.currency-api.pages.dev/v1/currencies/xau.min.json','https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/xau.min.json']){
+    try{const r=await fetch(u,{cache:'no-store'});if(r.ok){const d=await r.json();if(d.xau&&d.xau.eur){const v=d.xau.eur/31.1034768*.75;h18.textContent=v.toLocaleString('it-IT',{style:'currency',currency:'EUR'});
+      document.getElementById('h-meta').textContent='Quotazione di mercato del metallo aggiornata al '+new Date(d.date+'T12:00:00').toLocaleDateString('it-IT',{day:'numeric',month:'long'})+'. Valore indicativo, non è un\'offerta.';return}}}catch(_){}}
+    {const q=document.querySelector('.qsub');if(q)q.hidden=true;}{const h2=h18.closest('h2');h2.classList.remove('qnum');h2.innerHTML='Vendi il tuo oro<br>con <em>trasparenza</em>';}document.getElementById('h-meta').textContent='Valutiamo oro e argento in entrambe le sedi.';})();
+}
+
 /* ---------- elenco: filtri e scheda ---------- */
 const cards=[...document.querySelectorAll('.card')];
 cards.forEach(c=>c.querySelector('.cbtn').addEventListener('click',()=>{const it=ALL.find(x=>x.id===c.dataset.id);if(it)openPD(it)}));
@@ -239,6 +259,7 @@ if(chips){
   chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)apply(b.dataset.c)});
   const h=location.hash.slice(1); apply(h&&cols[h]?h:'');
   if(h.startsWith('p-')){const it=ALL.find(x=>x.id===h.slice(2));if(it)setTimeout(()=>openPD(it),400)}
+  addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(cols[h]){apply(h);const s=document.querySelector('.palco');if(s)scrollTo({top:s.getBoundingClientRect().top+scrollY-hh(),behavior:'smooth'})}});
 }
 
 /* ---------- cartellini che dondolano ---------- */
@@ -307,5 +328,33 @@ if(F){const cube=F.querySelector('.cube'),txt=document.querySelector('.fine-t'),
         if(t<1)requestAnimationFrame(step)};
       requestAnimationFrame(step)};
     new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting&&!done){done=true;o.disconnect();setTimeout(run,250)}})},{threshold:.6}).observe(F)}
+}}
+
+/* ---------- home: la scatola si apre in apertura ---------- */
+{const H=document.querySelector('.hero2');
+if(H){const cube=H.querySelector('.cube'),cs=cube.style,jw=H.querySelector('.jw'),tx=H.querySelector('.htext');
+  const bl=cube.querySelector('.bigl span');if(bl)bl.textContent='Benvenuti in bottega.';
+  document.documentElement.style.setProperty('--hh',(document.getElementById('top')||{offsetHeight:96}).offsetHeight+'px');
+  const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),sg=(t,a,b)=>cl((t-a)/(b-a)),io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,bk=x=>{const c1=1.7,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+  const set=(la,ck,rb,bw,ry,jo,lo)=>{cs.setProperty('--la',la.toFixed(2)+'deg');cs.setProperty('--ck',ck.toFixed(3));cs.setProperty('--rb',rb.toFixed(3));cs.setProperty('--bw',bw.toFixed(3));cs.setProperty('--ry',ry.toFixed(2)+'deg');cs.setProperty('--sh',((ry+24)*1.6).toFixed(1)+'%');
+    jw.style.setProperty('--jo',jo.toFixed(3));jw.style.setProperty('--jy',((1-jo)*34).toFixed(1)+'px');jw.style.setProperty('--js',(.82+.18*jo).toFixed(3));H.style.setProperty('--lo',lo.toFixed(3))};
+  if(reduce){set(104,1,0,0,-24,1,1);tx.classList.add('on')}
+  else{set(0,0,1,1,-36,0,0);let t0=0,vis=true,end=false;
+    new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(H);
+    const D=3400;
+    const step=now=>{if(!t0)t0=now;const t=(now-t0)/D;
+      if(t<1){const op=sg(t,.36,.8);set(op<1?Math.max(0,bk(io(op))*104):104,sg(t,.3,.36),1-io(sg(t,.08,.3)),1-io(sg(t,.08,.22)),-36+io(sg(t,0,1))*12,cl((op-.55)/.4),cl((op-.3)/.6));if(t>.72)tx.classList.add('on')}
+      else if(vis){const k=(now-t0-D)/1000;set(104,1,0,0,-24+Math.sin(k*.45)*5,1,1);if(!end){end=true;tx.classList.add('on')}}
+      requestAnimationFrame(step)};
+    setTimeout(()=>requestAnimationFrame(step),350);
+    jw.addEventListener('click',e=>{e.preventDefault();if(jw.classList.contains('lift'))return;jw.classList.add('lift');setTimeout(()=>location.href=jw.getAttribute('href'),900)});
+  }
+}}
+/* ---------- su misura: il nome sul ciondolo cambia ---------- */
+{const nt=document.querySelector('.nt');
+if(nt){const sc=nt.parentNode,NAMES=['Giulia','Marco','Sofia','Elena','Matteo','Chiara'];let i=0;
+  const fit=()=>{try{const w=nt.getComputedTextLength();sc.setAttribute('transform','scale('+Math.min(1.25,330/w).toFixed(3)+')')}catch(_){}};
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fit);
+  if(!reduce)setInterval(()=>{nt.classList.add('out');setTimeout(()=>{i=(i+1)%NAMES.length;nt.textContent=NAMES[i];fit();nt.classList.remove('out')},650)},3200);
 }}
 }
