@@ -145,8 +145,8 @@ const openPD=it=>{if(!pd)return;const $=id=>document.getElementById(id);
   $('pd-prezzo').textContent=price;
   $('pd-p').textContent=it.t==='In bottega'?'Prezzo e disponibilità da verificare in boutique':(it.t==='Usato'?'Usato selezionato · dettagli in boutique':'Dettagli in boutique');
   const stage=$('pd-v'),thumbs=$('pd-gallery-thumbs');
-  const images=(Array.isArray(it.immagini)?it.immagini:[]).filter(src=>typeof src==='string'&&/^(https?:\\/\\/|\\/|\\.\\/|img\\/)/i.test(src));
-  if(!images.length&&typeof it.foto==='string'&&/^(https?:\\/\\/|\\/|\\.\\/|img\\/)/i.test(it.foto))images.push(it.foto);
+  const images=(Array.isArray(it.immagini)?it.immagini:[]).filter(src=>typeof src==='string'&&/^(https?:\/\/|\/|\\.\/|img\/)/i.test(src));
+  if(!images.length&&typeof it.foto==='string'&&/^(https?:\/\/|\/|\\.\/|img\/)/i.test(it.foto))images.push(it.foto);
   const showImage=src=>{stage.replaceChildren();const img=document.createElement('img');img.src=src;img.alt=it.n+' · L’isola Preziosa';stage.appendChild(img)};
   if(images.length){showImage(images[0]);thumbs.hidden=images.length<2;thumbs.replaceChildren();images.slice(0,5).forEach((src,i)=>{const b=document.createElement('button');b.type='button';b.className='pd-thumb'+(i===0?' is-active':'');b.setAttribute('aria-label','Mostra immagine '+(i+1));const im=document.createElement('img');im.src=src;im.alt='';b.appendChild(im);b.addEventListener('click',()=>{showImage(src);thumbs.querySelectorAll('button').forEach(x=>x.classList.toggle('is-active',x===b))});thumbs.appendChild(b)})}
   else{thumbs.hidden=true;thumbs.replaceChildren();stage.innerHTML=it.s||'';const note=document.createElement('span');note.className='pd-art-note';note.textContent='Illustrazione del gioiello';stage.appendChild(note)}
