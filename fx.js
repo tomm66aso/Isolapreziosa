@@ -138,10 +138,12 @@ if(calc){
 const pd=document.getElementById('pd');
 const openPD=it=>{if(!pd)return;const $=id=>document.getElementById(id);
   $('pd-t').textContent=it.n;$('pd-c').textContent=it.c;$('pd-d').textContent=it.d||'';
-  $('pd-p').textContent=it.t==='In bottega'?'Prezzo e disponibilità in bottega':(it.t==='Usato'?'Usato selezionato · prezzo in bottega':it.t);
+  $('pd-category').textContent=it.c||'—';$('pd-state').textContent=it.t||'Da verificare in boutique';
+  $('pd-p').textContent=it.t==='In bottega'?'Prezzo e disponibilità da verificare in boutique':(it.t==='Usato'?'Usato selezionato · dettagli in boutique':'Dettagli in boutique');
   $('pd-v').innerHTML=it.s;
   const wa=$('pd-wa'),num=(window.WA_NUMBERS||[])[0];
-  if(num){wa.hidden=false;wa.href='https://wa.me/'+num.n+'?text='+encodeURIComponent('Buongiorno, vorrei informazioni su: '+it.n)}
+  wa.hidden=!num;
+  if(num){wa.href='https://wa.me/'+num.n+'?text='+encodeURIComponent('Buongiorno, vorrei informazioni sul gioiello “'+it.n+'” della collezione '+(it.c||'')+'.')}
   try{pd.showModal()}catch(_){pd.setAttribute('open','')}};
 if(pd){document.getElementById('pd-x').addEventListener('click',()=>pd.close());pd.addEventListener('click',e=>{if(e.target===pd)pd.close()})}
 const ALL=(()=>{try{return JSON.parse(document.getElementById('allp').textContent)}catch(_){return[]}})();
