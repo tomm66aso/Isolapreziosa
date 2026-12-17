@@ -357,4 +357,10 @@ if(nt){const sc=nt.parentNode,NAMES=['Giulia','Marco','Sofia','Elena','Matteo','
   (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fit);
   if(!reduce)setInterval(()=>{nt.classList.add('out');setTimeout(()=>{i=(i+1)%NAMES.length;nt.textContent=NAMES[i];fit();nt.classList.remove('out')},650)},3200);
 }}
+
+/* ---------- la barra in alto del telefono prende il colore della pagina ---------- */
+{const paint=()=>{const c=getComputedStyle(document.querySelector('.top')||document.body).backgroundColor,bg=getComputedStyle(document.body).backgroundColor;
+  document.querySelectorAll('meta[name=theme-color]').forEach(m=>{m.setAttribute('content',bg);m.removeAttribute('media')});};
+paint();new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['class','data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',paint);}
 }
