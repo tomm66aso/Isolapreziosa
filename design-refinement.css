@@ -417,3 +417,104 @@ dialog.pd::backdrop{background:rgba(7,14,10,.78);backdrop-filter:blur(10px)}
 @media(prefers-reduced-motion:reduce){
   .hero2 .htext .btn{transition:none!important}
 }
+
+
+/* HOMEPAGE COLLECTIONS 02 — three editorial windows into the boutique
+   Keeps the existing illustrative artwork and all collection links unchanged. */
+.hero2 + .sec.alt .tiles{align-items:start;gap:clamp(16px,2.2vw,30px)}
+.hero2 + .sec.alt .tile2{
+  position:relative;
+  padding:0 0 18px;
+  color:var(--ink);
+  isolation:isolate;
+  outline-offset:7px;
+}
+.hero2 + .sec.alt .tile2 .ph{
+  isolation:isolate;
+  aspect-ratio:4/4.7;
+  border:1px solid color-mix(in srgb,var(--gold) 48%,transparent);
+  box-shadow:0 16px 38px -30px rgba(0,0,0,.62),inset 0 0 0 5px rgba(255,255,255,.025);
+  transition:transform .65s var(--lp-ease-out),border-color .45s ease,box-shadow .65s ease;
+}
+.hero2 + .sec.alt .tile2 .ph::before{
+  content:"";
+  position:absolute;
+  z-index:1;
+  inset:8px;
+  border:1px solid rgba(226,205,158,.28);
+  pointer-events:none;
+  transition:inset .55s var(--lp-ease-out),border-color .4s ease;
+}
+.hero2 + .sec.alt .tile2 .ph::after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:0;
+  background:linear-gradient(180deg,transparent 58%,rgba(5,12,8,.2));
+  pointer-events:none;
+}
+.hero2 + .sec.alt .tile2 .ph>svg{
+  position:relative;
+  z-index:2;
+  width:55%;
+  filter:drop-shadow(0 20px 20px rgba(0,0,0,.42));
+  transition:transform .8s var(--lp-ease-out),filter .8s ease;
+}
+.hero2 + .sec.alt .tile2 h3{
+  margin:22px 0 9px;
+  font-size:clamp(25px,2.5vw,34px);
+  font-weight:400;
+  letter-spacing:-.018em;
+  transition:color .35s ease,transform .45s var(--lp-ease-out);
+}
+.hero2 + .sec.alt .tile2 .lk{
+  position:relative;
+  border:0;
+  padding:0 0 5px;
+  font-size:9px;
+  letter-spacing:.25em;
+  color:var(--soft);
+  transition:color .3s ease,letter-spacing .4s ease;
+}
+.hero2 + .sec.alt .tile2 .lk::after{
+  content:"";
+  position:absolute;
+  left:0;right:0;bottom:0;
+  height:1px;
+  background:var(--gold);
+  transform:scaleX(.45);
+  transform-origin:left;
+  transition:transform .4s var(--lp-ease-out);
+}
+@media(hover:hover){
+  .hero2 + .sec.alt .tile2:hover .ph,
+  .hero2 + .sec.alt .tile2:focus-visible .ph{
+    transform:translateY(-5px);
+    border-color:var(--gold);
+    box-shadow:0 26px 48px -30px rgba(0,0,0,.66),inset 0 0 0 5px rgba(255,255,255,.035);
+  }
+  .hero2 + .sec.alt .tile2:hover .ph::before,
+  .hero2 + .sec.alt .tile2:focus-visible .ph::before{inset:12px;border-color:rgba(226,205,158,.55)}
+  .hero2 + .sec.alt .tile2:hover .ph>svg,
+  .hero2 + .sec.alt .tile2:focus-visible .ph>svg{transform:scale(1.075);filter:drop-shadow(0 24px 23px rgba(0,0,0,.5))}
+  .hero2 + .sec.alt .tile2:hover h3,
+  .hero2 + .sec.alt .tile2:focus-visible h3{color:var(--gold);transform:translateY(-2px)}
+  .hero2 + .sec.alt .tile2:hover .lk,
+  .hero2 + .sec.alt .tile2:focus-visible .lk{color:var(--gold);letter-spacing:.29em}
+  .hero2 + .sec.alt .tile2:hover .lk::after,
+  .hero2 + .sec.alt .tile2:focus-visible .lk::after{transform:scaleX(1)}
+}
+@media(max-width:820px){
+  .hero2 + .sec.alt .tiles{gap:14px;padding-bottom:12px}
+  .hero2 + .sec.alt .tile2{flex-basis:78%;padding-bottom:12px}
+  .hero2 + .sec.alt .tile2 .ph{aspect-ratio:4/4.7}
+  .hero2 + .sec.alt .tile2 h3{margin-top:17px;font-size:27px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero2 + .sec.alt .tile2 .ph,
+  .hero2 + .sec.alt .tile2 .ph::before,
+  .hero2 + .sec.alt .tile2 .ph>svg,
+  .hero2 + .sec.alt .tile2 h3,
+  .hero2 + .sec.alt .tile2 .lk,
+  .hero2 + .sec.alt .tile2 .lk::after{transition:none!important}
+}
