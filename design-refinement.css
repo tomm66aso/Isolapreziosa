@@ -1,7 +1,22 @@
 /* L'Isola Preziosa — Design refinement layer
    Pass 01: visual consistency, responsive rhythm, interaction states.
    Intentionally presentation-only: no content, commerce or data changes. */
+/* L'ISOLA PREZIOSA — Identity system 01
+   Design-only token layer: velvet green, warm ivory, champagne gold. */
 :root{
+  --bg:light-dark(#F5F0E6,#111A16);
+  --bg2:light-dark(#EBE3D5,#18231D);
+  --panel:light-dark(#14251D,#0C1712);
+  --on:#F5F0E6;
+  --ink:light-dark(#17251E,#F1EBDD);
+  --soft:light-dark(#716B5E,#B8B09F);
+  --gold:light-dark(#A88950,#D5B777);
+  --coral:light-dark(#A64F43,#D58A78);
+  --line:light-dark(#D8CEBC,#354238);
+  --lp-forest:#183328;
+  --lp-forest-deep:#10231A;
+  --lp-ivory:#F5F0E6;
+  --lp-champagne:#C6A86B;
   --lp-ease:cubic-bezier(.22,.68,0,1);
   --lp-ease-out:cubic-bezier(.16,1,.3,1);
   --lp-shadow:0 24px 70px -38px rgba(20,15,9,.42);
@@ -9,6 +24,57 @@
   --lp-hairline:color-mix(in srgb,var(--gold) 32%,var(--line));
   --lp-gutter:clamp(22px,5vw,76px);
 }
+html{scroll-behavior:smooth;scroll-padding-top:clamp(88px,11vw,124px)}
+body{letter-spacing:.008em;text-rendering:optimizeLegibility}
+h1,h2,h3{letter-spacing:-.018em}
+h1{font-size:clamp(44px,6.4vw,82px);line-height:.98}
+h2{font-size:clamp(36px,4.8vw,60px);line-height:1.02}
+h3{line-height:1.08}
+::selection{background:color-mix(in srgb,var(--gold) 35%,transparent);color:var(--ink)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+a,button,input,select,textarea{-webkit-tap-highlight-color:transparent}
+p{text-wrap:pretty}
+.wrap{width:100%}
+.sec{position:relative}
+.sec>.wrap{position:relative}
+.rule{letter-spacing:.025em}
+.rule::before{width:clamp(28px,4vw,48px);opacity:.8}
+.lead{max-width:38em}
+.muted{line-height:1.8}
+.top{box-shadow:0 8px 26px -24px rgba(0,0,0,.45);transition:background .35s ease,border-color .35s ease}
+.top>.wrap{min-height:78px}
+.brand{transition:opacity .25s ease}
+.brand:hover{opacity:.82}
+.dnav{display:flex;justify-content:center;align-items:center;gap:clamp(14px,2.25vw,32px);padding:0 22px 15px}
+.dnav a{position:relative;padding:5px 0;color:var(--soft);font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:color .25s ease}
+.dnav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--lp-ease)}
+.dnav a:hover,.dnav a:focus-visible,.dnav a[aria-current]{color:var(--ink)}
+.dnav a:hover::after,.dnav a:focus-visible::after,.dnav a[aria-current]::after{transform:scaleX(1);transform-origin:left}
+.menu{box-shadow:0 28px 70px -45px rgba(0,0,0,.45)}
+.menu nav a{letter-spacing:-.025em}
+.btn{justify-content:center;min-height:52px;padding-inline:clamp(22px,2.5vw,32px);font-size:12px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;transition:background .3s ease,color .3s ease,border-color .3s ease,transform .3s var(--lp-ease),box-shadow .3s ease}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);box-shadow:0 12px 26px -18px rgba(0,0,0,.55)}
+.btn:active{transform:translateY(0)}
+.ptitle{position:relative;isolation:isolate;padding-top:clamp(72px,10vw,136px);padding-bottom:clamp(52px,7vw,88px);overflow:hidden}
+.ptitle::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--gold) 8%,transparent),transparent 66%)}
+.ptitle h1{max-width:15ch;margin-inline:auto;letter-spacing:-.025em}
+.ptitle .lead{max-width:34em}
+.ptitle .emb{margin-bottom:clamp(22px,3vw,34px)}
+.sec{padding-block:clamp(76px,10vw,144px)}
+.alt{border-block:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+.dark,.velvet{isolation:isolate}
+.velvet{background:radial-gradient(120% 120% at 50% 0%,#2A4A3D 0%,#183328 54%,#10231A 100%)}
+.foot{position:relative}
+.foot .grid{gap:clamp(28px,5vw,68px)}
+.foot a{width:fit-content;transition:color .22s ease,transform .22s ease}
+.foot a:hover{color:var(--gold);transform:translateX(3px)}
+.foot .sm{letter-spacing:.06em}
+@media(max-width:999px){.dnav{gap:clamp(10px,1.8vw,18px);padding-inline:12px}.dnav a{font-size:10px;letter-spacing:.1em}}
+@media(max-width:760px){.dnav{display:none}.top>.wrap{height:74px}.ptitle{padding-top:68px;padding-bottom:48px}.sec{padding-block:76px}.foot .grid{gap:30px}}
+@media(max-width:560px){body{font-size:16px;line-height:1.72}.wrap{padding-inline:20px}.ptitle h1{font-size:clamp(39px,12vw,56px)}.rule{font-size:17px;margin-bottom:18px}.btn{width:100%;min-height:50px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important}.btn,.dnav a::after{transition:none!important}}
+
+/* Existing refinement details retained below. */
 html{scroll-behavior:smooth;scroll-padding-top:clamp(88px,11vw,124px)}
 body{letter-spacing:.008em;text-rendering:optimizeLegibility}
 ::selection{background:color-mix(in srgb,var(--gold) 35%,transparent);color:var(--ink)}
